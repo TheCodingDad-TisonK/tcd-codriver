@@ -169,6 +169,22 @@
   var body = root.querySelector(".body"), status = root.querySelector(".status");
   var launch = root.querySelector(".launch"), close = root.querySelector(".close"), badge = root.querySelector(".badge");
   var token = null, threadId = null, lastSeq = 0, source = null, poll = null, unread = 0;
+  var HEADERS = { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' };
+
+  // The free ngrok tunnel can answer with an HTML warning page. Always expect JSON and give a readable error if not.
+  function apiFetch(path, opts) {
+    opts = opts || {};
+    var o = { method: opts.method || 'GET', headers: Object.assign({}, HEADERS, opts.headers || {}), cache: 'no-store', credentials: 'omit' };
+    if (opts.body !== undefined) o.body = typeof opts.body === 'string' ? opts.body : JSON.stringify(opts.body);
+    return fetch(API + path, o).then(function (r) {
+      return r.text().then(function (text) {
+        var j;
+        try { j = JSON.parse(text); } catch (e) { throw new Error('The chat server did not answer with JSON (HTTP ' + r.status + ').'); }
+        if (!r.ok) throw new Error(j.message || j.error || ('HTTP ' + r.status));
+        return j;
+      });
+    });
+  }
 
   function esc(s){ var d=document.createElement("div"); d.textContent=s==null?"":String(s); return d.innerHTML; }
   function save(){ try{ localStorage.setItem("tcd_chat", JSON.stringify({token:token,id:threadId})); }catch(e){} }
@@ -189,9 +205,9 @@
       e.preventDefault();
       var f=e.target, btn=f.querySelector("button");
       btn.disabled=true; setStatus("Starting…");
-      fetch(API+"/api/chat/threads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+      apiFetch("/api/chat/threads",{method:"POST",body:{
         name:f.name.value.trim(), email:f.email.value.trim(), message:f.message.value.trim(), website:f.website.value
-      })}).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||"Could not start chat"); return j; }); })
+      }})
       .then(function(j){ token=j.token; threadId=j.id; lastSeq=j.seq||0; save(); conversation(); listen(); })
       .catch(function(err){ setStatus(err.message||"Could not start chat"); btn.disabled=false; });
     });
@@ -217,22 +233,21 @@
     form.addEventListener("submit", function(e){
       e.preventDefault(); var t=form.text.value.trim(); if(!t) return;
       form.text.value=""; setStatus("Sending…");
-      fetch(API+"/api/chat/threads/"+encodeURIComponent(threadId)+"/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:token,text:t})})
-        .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||"Could not send"); return j; }); })
+      apiFetch("/api/chat/threads/"+encodeURIComponent(threadId)+"/messages",{method:"POST",body:{token:token,text:t}})
         .then(function(j){ addMessage(j.message); setStatus(""); })
         .catch(function(err){ setStatus(err.message||"Could not send"); });
     });
     form.querySelector("[data-close]").addEventListener("click", function(){
-      fetch(API+"/api/chat/threads/"+encodeURIComponent(threadId)+"/close",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:token})})
-        .then(function(){ setStatus("Chat closed. Thank you!"); form.remove(); });
+      apiFetch("/api/chat/threads/"+encodeURIComponent(threadId)+"/close",{method:"POST",body:{token:token}})
+        .then(function(){ setStatus("Chat closed. Thank you!"); form.remove(); })
+        .catch(function(err){ setStatus(err.message||"Could not close chat"); });
     });
     body.appendChild(form);
   }
 
   function conversation(){
     body.innerHTML='<div class="empty">Loading conversation…</div>';
-    fetch(API+"/api/chat/threads/"+encodeURIComponent(threadId)+"?token="+encodeURIComponent(token))
-      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||"Could not load chat"); return j; }); })
+    apiFetch("/api/chat/threads/"+encodeURIComponent(threadId)+"?token="+encodeURIComponent(token))
       .then(function(j){
         body.innerHTML="";
         (j.messages||[]).forEach(addMessage);
@@ -243,16 +258,16 @@
   }
 
   function listen(){
-    if(source) source.close(); if(poll) clearInterval(poll);
-    try{
-      source=new EventSource(API+"/api/chat/events?token="+encodeURIComponent(token)+"&after="+lastSeq);
-      source.onmessage=function(e){ try{ var m=JSON.parse(e.data); if(m.seq>lastSeq) addMessage(m); }catch(x){} };
-      source.onerror=function(){ source.close(); source=null; poll=setInterval(fetchNew,4000); };
-    }catch(e){ poll=setInterval(fetchNew,4000); }
+    if(source) { try { source.close(); } catch (e) {} source = null; }
+    if(poll) { clearInterval(poll); poll = null; }
+    // Polling with the same JSON path works through the ngrok tunnel and needs no special streaming headers.
+    poll = setInterval(fetchNew, 4000);
   }
   function fetchNew(){
-    fetch(API+"/api/chat/threads/"+encodeURIComponent(threadId)+"?token="+encodeURIComponent(token)+"&after="+lastSeq)
-      .then(function(r){ return r.json(); }).then(function(j){ (j.messages||[]).forEach(addMessage); }).catch(function(){});
+    if (!token || !threadId) return;
+    apiFetch("/api/chat/threads/"+encodeURIComponent(threadId)+"?token="+encodeURIComponent(token)+"&after="+lastSeq)
+      .then(function(j){ (j.messages||[]).forEach(addMessage); })
+      .catch(function(){});
   }
 
   launch.addEventListener("click", function(){
