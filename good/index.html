@@ -138,7 +138,9 @@
 #tcd-chat .head{padding:12px 14px;background:#101825;border-bottom:1px solid #263247;display:flex;align-items:center;justify-content:space-between}
 #tcd-chat .head b{color:#f5a524}
 #tcd-chat .close{background:none;border:0;color:#9aa7ba;font-size:20px;cursor:pointer}
-#tcd-chat .body{padding:12px;max-height:300px;overflow:auto}
+#tcd-chat .body{padding:12px;height:230px;overflow:auto;background:#0b1018}
+#tcd-chat .composer{padding:8px 12px 10px;border-top:1px solid #263247;background:#0b1018}
+#tcd-chat .composer textarea{height:64px}
 #tcd-chat .field{display:block;margin:0 0 9px}
 #tcd-chat .field span{display:block;color:#9aa7ba;font-size:12px;margin-bottom:4px}
 #tcd-chat input,#tcd-chat textarea{width:100%;background:#070b12;border:1px solid #263247;border-radius:8px;color:#e8edf5;padding:9px;font:inherit}
@@ -159,6 +161,7 @@
     <div class="head"><b>Support chat</b><button class="close" type="button" aria-label="Close">&times;</button></div>
     <div class="body"></div>
     <div class="status"></div>
+    <div class="composer"></div>
   </section>
 </div>
 <script>
@@ -166,7 +169,7 @@
   var API = 'https://unhistorical-subglobular-marhta.ngrok-free.dev';
   var root = document.getElementById("tcd-chat");
   if (!root || !API) return;
-  var body = root.querySelector(".body"), status = root.querySelector(".status");
+  var body = root.querySelector(".body"), status = root.querySelector(".status"), composerBox = root.querySelector(".composer");
   var launch = root.querySelector(".launch"), close = root.querySelector(".close"), badge = root.querySelector(".badge");
   var token = null, threadId = null, lastSeq = 0, source = null, poll = null, unread = 0;
   var HEADERS = { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' };
@@ -194,6 +197,7 @@
   function clearBadge(){ unread=0; showBadge(); }
 
   function intro(){
+    composerBox.innerHTML = "";
     body.innerHTML = '<form class="intro">'+
       '<label class="field"><span>Your name</span><input name="name" maxlength="60" required></label>'+
       '<label class="field"><span>Email (optional, for a reply by mail)</span><input name="email" type="email" maxlength="120"></label>'+
@@ -226,6 +230,7 @@
   }
 
   function composer(){
+    composerBox.innerHTML = "";
     var form=document.createElement("form");
     form.innerHTML='<textarea name="text" maxlength="2000" placeholder="Write a message…" required></textarea>'+
       '<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" type="submit">Send</button>'+
@@ -242,10 +247,11 @@
         .then(function(){ setStatus("Chat closed. Thank you!"); form.remove(); })
         .catch(function(err){ setStatus(err.message||"Could not close chat"); });
     });
-    body.appendChild(form);
+    composerBox.appendChild(form);
   }
 
   function conversation(){
+    composerBox.innerHTML = "";
     body.innerHTML='<div class="empty">Loading conversation…</div>';
     apiFetch("/api/chat/threads/"+encodeURIComponent(threadId)+"?token="+encodeURIComponent(token))
       .then(function(j){
