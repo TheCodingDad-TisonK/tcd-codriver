@@ -56,7 +56,7 @@
   <div class="wrap bar">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true">TCD</span>TCD Co-Driver</a>
     <nav id="nav" aria-label="Main">
-      <a href="#about">What it is</a><a href="#features">Features</a><a href="#workshop">Workshop mods</a><a href="#screens">Screenshots</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="community/">Community</a><a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs">Docs</a><a href="contact.html">Contact</a>
+      <a href="about/">What it is</a><a href="features/">Features</a><a href="workshop/">Workshop mods</a><a href="screens/">Screenshots</a><a href="how/">How it works</a><a href="pricing/">Pricing</a><a href="faq/">FAQ</a><a href="community/">Community</a><a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs">Docs</a><a href="contact.html">Contact</a>
       <a class="btn small ghost" href="https://unhistorical-subglobular-marhta.ngrok-free.dev/login">Log in</a>
       <a class="btn small" href="https://unhistorical-subglobular-marhta.ngrok-free.dev/register">Get a free key</a>
       
@@ -73,7 +73,7 @@
   <div class="cta rv" style="--d:.15s">
     <a class="btn" href="https://unhistorical-subglobular-marhta.ngrok-free.dev/register">Get my free key <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     
-    <a class="btn ghost" href="#how">See how it works</a>
+    <a class="btn ghost" href="how/">See how it works</a>
   </div>
   <p class="fine rv" style="--d:.2s">No card needed for the trial. Windows only. Install in about two minutes.</p>
   <p class="fine rv" style="--d:.22s">Expect two one-time checks: the license site may show an ngrok "Visit Site" page, and Windows may say "Windows protected your PC" because the plugin is not signed yet. <a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs/blob/main/docs/faq.md">What to do (2 min)</a> &middot; the download's SHA-256 is on your account page.</p>
@@ -97,176 +97,27 @@
   <div class="notice rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><div><b>Early version 0.6.0.</b> The pictures are previews rendered with sample data, not recordings from the game. Known limits: small tester group, multiplayer untested, coach score thresholds are estimates, and the newest features (the pre trip inspection, the trip assistant, route maps, the deeper coach and the layout editor) have been tested with automated tests and a driving simulator but still need real drives.</div></div>
 </div>
 
-<section id="about">
-  <div class="rv"><span class="kicker">The idea</span>
-  <h2>What is TCD Co-Driver?</h2>
-  <p class="sub">A plugin for the game, not a separate program.</p></div>
-  <div class="about">
-    <div class="rv">
-      <p><strong>A small file you add to the game.</strong> Euro Truck Simulator 2 and American Truck Simulator share live information with plugins: your speed, engine rpm, fuel, damage, the job you are on, and what happens when you finish it. TCD Co-Driver reads that information and shows it back to you, inside the game window.</p>
-      <p><strong>No second screen, no second app.</strong> It is built to draw directly in the game with the game's own graphics. While you drive you see a heads-up display. When you stop, one key opens a window with the details.</p>
-      <p><strong>It only reads and shows.</strong> It does not change how the game plays. It adds no trucks, maps or cheats.</p>
-    </div>
-    <div class="card glance rv fx" style="--d:.1s">
-      <h3>At a glance</h3>
-      <ul>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>For:</b> ETS2 and ATS on Windows, including ETS2 Coaches DLC jobs</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>What you get:</b> a HUD that follows your job, a live trip assistant, a driving coach, a route map and report for every trip, a driver level with badges and challenges, and a logbook of deliveries and coach jobs</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Controls:</b> Delete opens the window, F7 shows or hides the HUD</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Cost:</b> 14 days free, then $3 per month</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Version:</b> 0.6.0, early and in testing</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
 
-<section id="features">
-  <div class="rv"><span class="kicker">Features</span>
-  <h2>What it does</h2>
-  <p class="sub">Built for the way you drive: glanceable while the truck moves, detailed when you stop.</p></div>
-  <div class="bento">
-    <div class="card lead s4 rv"><span class="ico"><svg aria-hidden="true"><use href="#i-hud"/></svg></span><h3>Heads-up display</h3><p>A HUD that follows your job. On a delivery it shows the destination, distance to go, the deadline, the cargo condition and the fuel, and on a coach job the next stop and the passengers' rating. The speed appears only when you are over the limit, and the speedometer HUD is back when you have no job. Warnings appear only when they matter: low fuel, parking brake, oil, temperature, battery, air pressure. Pop-up cards tell you what a fine, a toll, a ferry or cargo damage just cost.</p></div>
-    <div class="card s2 rv" style="--d:.05s"><span class="ico"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span><h3>Live trip assistant</h3><p>The average speed you need to arrive on time, a rest that falls due before you arrive, whether your fuel reaches the destination and what a full tank costs, and a warning when a speeding fine is likely. On the HUD and on the Dashboard.</p></div>
-    <div class="card s2 rv"><span class="ico b"><svg aria-hidden="true"><use href="#i-route"/></svg></span><h3>Route map and replay</h3><p>Every trip keeps its route. The logbook draws it, marks the fines, tolls, ferries, hard braking and cargo damage on it, and adds charts of the speed and the fuel along the way. When you stop after a delivery a large summary shows the route, the score and the money.</p></div>
-    <div class="card s2 rv" style="--d:.05s"><span class="ico g"><svg aria-hidden="true"><use href="#i-gauge"/></svg></span><h3>Driving coach</h3><p>Every trip is scored for economy, safety, smoothness and now technique: steering at speed, gears and engine braking, brake temperature, parking and reversing, and rough roads. A grade, ranked tips, and a comparison with your own recent trips. The thresholds are first estimates and will be tuned with real drives.</p></div>
-    <div class="card s2 rv" style="--d:.1s"><span class="ico v"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Home, Insights and Profile</h3><p>A home page with your week and three weekly challenges. Reports for the week, the month and all time, charts, an income goal and what the money goes on. A driver level, 20 badges, clean-job streaks and your personal bests.</p></div>
-    <div class="card s2 rv"><span class="ico"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h3>Delivery logbook</h3><p>Every finished job, truck or coach, is saved on your computer with its route, income, distance and damage. Compare any trip with your last ten and your best, and share a trip card as a page you can keep or screenshot.</p></div>
-    <div class="card s2 rv" style="--d:.05s"><span class="ico v"><svg aria-hidden="true"><use href="#i-bus"/></svg></span><h3>ETS2 Coaches DLC</h3><p>A coach job shows the next stop and the timetable with planned and actual times, the passengers' rating with a chart of how it developed, a punctuality score and hints for the ride. Each coach job is saved in the logbook as a coach tour or a bus line.</p></div>
-    <div class="card s2 rv" style="--d:.1s"><span class="ico b"><svg aria-hidden="true"><use href="#i-dash"/></svg></span><h3>Live dashboard</h3><p>Truck condition, fuel and range, the trip assistant and your current job with progress, deadline and cargo damage. Move the sections up or down, or hide the ones you do not need.</p></div>
-    <div class="card s6 rv"><span class="ico g"><svg aria-hidden="true"><use href="#i-palette"/></svg></span><h3>Made to be yours</h3><p>Six colour themes, a drag-and-drop layout editor for every part of the HUD, a HUD that dims at night, settings profiles you can save and switch between, and hover help on the numbers. Metric or imperial. Everything is saved between sessions.</p>
-      <div class="swatches" aria-hidden="true"><span class="sw"><i style="background:#f5a524;color:#f5a524"></i>Amber</span><span class="sw"><i style="background:#38bdf8;color:#38bdf8"></i>Ocean</span><span class="sw"><i style="background:#a3e635;color:#a3e635"></i>Forest</span><span class="sw"><i style="background:#f43f5e;color:#f43f5e"></i>Crimson</span><span class="sw"><i style="background:#a78bfa;color:#a78bfa"></i>Violet</span><span class="sw"><i style="background:#ffffff;color:#ffffff"></i>Contrast</span></div></div>
-  </div>
-  <p class="subhead rv">Coming next</p>
-  <div class="next-grid">
-    <div class="card next rv"><span class="tag">Planned</span><h3>Online history</h3><p>Keep your logbook and trip scores on your account, so they follow you to a new computer.</p></div>
-    <div class="card next rv" style="--d:.04s"><span class="tag">Planned</span><h3>Calibrated coach scores</h3><p>Tune the punctuality score and the coach hints with real drives, so they match how a bus really runs.</p></div>
-    <div class="card next rv" style="--d:.08s"><span class="tag">Planned</span><h3>More statistics</h3><p>Deeper breakdowns on the Insights page, building on the reports and charts that are there now.</p></div>
-    <div class="card next rv" style="--d:.12s"><span class="tag">Planned</span><h3>Coach job settlements</h3><p>Coach job money in more detail in the logbook: what jobs paid against what the game expected, over time and per kind of job.</p></div>
-    <div class="card next rv" style="--d:.16s"><span class="tag">Planned</span><h3>Translations</h3><p>The window and the HUD in more languages than English.</p></div>
-  </div>
-</section>
 
-<section id="workshop">
-  <div class="rv"><span class="kicker">Steam Workshop</span>
-  <h2>Now with a cab screen add-on</h2>
-  <p class="sub">A small in-game screen for the numbers you glance at most. No plugin or keybind needed.</p></div>
-  <div class="bento">
-    <div class="card lead s6 rv">
-      <span class="ico b"><svg aria-hidden="true"><use href="#i-dash"/></svg></span>
-      <h3>Co Driver Add-On: Cab Screen</h3>
-      <p>A compact windshield-mounted GPS-style display for ETS2. Six large live values in one clean layout: trip time, average speed, fuel used, average use, odometer and ETA. It is dark with the ignition off and lights up with the truck's electrics.</p>
-      <p>The screen is drawn by the game, so it updates live without the plugin running. It works on its own, or alongside TCD Co-Driver and the separate dashboard add-on.</p>
-      <p><a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848180875" target="_blank" rel="noopener">View on Steam Workshop <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-    </div>
-    <div class="card s6 rv" style="--d:.06s">
-      <span class="ico g"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
-      <h3>How to fit it</h3>
-      <ul class="glance">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Subscribe and enable the mod in the game's Mod Manager, then restart ETS2.</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Open <b>Truck Tuner</b> and fit <b>TCD Co-Driver Cab Screen</b> from the interior accessories.</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Available for 23 stock truck IDs. Corner-glass slot only, to avoid fitting two copies at once.</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>ETS2 1.62 or newer. No DLL, installer, custom keybind or base-game model edits.</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
 
-<section id="screens">
-  <div class="rv"><span class="kicker">Screenshots</span>
-  <h2>A look inside</h2>
-  <p class="sub">The window opens with the overlay key, so it never gets in the way of driving. These are previews with sample data.</p></div>
-  <div class="gallery rv" id="gallery">
-    <figure><a href="assets/home.png?v=6273e535" target="_blank" rel="noopener"><img src="assets/home.png?v=6273e535" width="1180" height="820" alt="Preview of the Home page (sample data): a driver level with experience and badges, what is new, the week's net income against a goal, jobs, average score, three weekly challenges and the route of the last trip." loading="lazy"></a><figcaption>Home: your level, your week and this week's challenges</figcaption></figure>
-    <figure><a href="assets/logbook.png?v=66b2e372" target="_blank" rel="noopener"><img src="assets/logbook.png?v=66b2e372" width="1180" height="820" alt="Preview of the logbook (sample data): a searchable list of deliveries and the report of the selected one, with a route map marking where the truck was over the limit and braked hard, and charts of speed and fuel along the trip." loading="lazy"></a><figcaption>Logbook: every delivery with its route map and charts</figcaption></figure>
-    <figure><a href="assets/summary.png?v=4f589d8a" target="_blank" rel="noopener"><img src="assets/summary.png?v=4f589d8a" width="800" height="556" alt="Preview of the large summary card shown when the truck stops after a delivery (sample data): the route, the score, the net income, how the trip compares with the last ten, and a level-up." loading="lazy"></a><figcaption>When you stop: the route, the score and the money</figcaption></figure>
-    <figure><a href="assets/coach.png?v=8eef2786" target="_blank" rel="noopener"><img src="assets/coach.png?v=8eef2786" width="1180" height="820" alt="Preview of the Coach tab (sample data): the trip score with economy, safety, smoothness and technique, tips to improve, and tiles for steering, gears, brake heat, parking and rough road." loading="lazy"></a><figcaption>Coach: four scores and what they are made of</figcaption></figure>
-    <figure><a href="assets/dashboard.png?v=cd6a6721" target="_blank" rel="noopener"><img src="assets/dashboard.png?v=cd6a6721" width="1180" height="820" alt="Preview of the Dashboard (sample data): speed, engine, fuel and range tiles and the trip assistant card with what is needed to arrive on time." loading="lazy"></a><figcaption>Dashboard: live data and the trip assistant</figcaption></figure>
-    <figure><a href="assets/insights.png?v=a16ed0ff" target="_blank" rel="noopener"><img src="assets/insights.png?v=a16ed0ff" width="1180" height="820" alt="Preview of the Insights page (sample data): the week, the month and all time against the period before, with an income goal." loading="lazy"></a><figcaption>Insights: reports for the week, the month and all time</figcaption></figure>
-    <figure><a href="assets/profile.png?v=14f7771f" target="_blank" rel="noopener"><img src="assets/profile.png?v=14f7771f" width="1180" height="820" alt="Preview of the Profile page (sample data): a driver level and title, 20 badges with progress, a clean-job streak and personal bests." loading="lazy"></a><figcaption>Profile: level, badges, streaks and personal bests</figcaption></figure>
-    <figure><a href="assets/compare.png?v=5e8074b5" target="_blank" rel="noopener"><img src="assets/compare.png?v=5e8074b5" width="1180" height="820" alt="Preview of the Compare view in the logbook (sample data): one trip set against the ten before it and against the best." loading="lazy"></a><figcaption>Compare: a trip against your recent trips and your best</figcaption></figure>
-    <figure><a href="assets/layout.png?v=a6a0ce0b" target="_blank" rel="noopener"><img src="assets/layout.png?v=a6a0ce0b" width="1440" height="1000" alt="Preview of the HUD layout editor (sample data): the parts of the HUD outlined on the screen with a box of sliders to resize or hide each one." loading="lazy"></a><figcaption>Layout editor: put every part of the HUD where you want it</figcaption></figure>
-    <figure data-label="Colour themes"><a href="assets/themes.png?v=f4f537f2" target="_blank" rel="noopener"><img src="assets/themes.png?v=f4f537f2" width="1180" height="820" alt="Preview of the Home page in the Forest colour theme (sample data)." loading="lazy"></a><figcaption>Six colour themes for the window and the HUD</figcaption></figure>
-    <figure><a href="assets/hud-coach.png?v=b67e85b0" target="_blank" rel="noopener"><img src="assets/hud-coach.png?v=b67e85b0" width="1180" height="820" alt="Preview of the heads-up display during a coach job (sample data): the next stop with its arrival time and a late chip, a ring with the passengers' rating, and the on-time score. There is no speedometer." loading="lazy"></a><figcaption>On a coach job: next stop, passengers' rating and on-time score</figcaption></figure>
-    <figure><a href="assets/coachjob.png?v=9c4c3b8e" target="_blank" rel="noopener"><img src="assets/coachjob.png?v=9c4c3b8e" width="1180" height="820" alt="Preview of the dashboard during a coach tour (sample data): passenger satisfaction with a chart of the rating over the job, status chips, and the timetable with planned and actual times and delays." loading="lazy"></a><figcaption>Dashboard on a coach job: rating chart and timetable</figcaption></figure>
-    <figure data-label="Logbook, coach jobs"><a href="assets/logbook-coach.png?v=aae3c178" target="_blank" rel="noopener"><img src="assets/logbook-coach.png?v=aae3c178" width="1180" height="820" alt="Preview of the logbook with a coach tour selected (sample data): the passengers' rating, the on-time score, passengers carried, and what the job paid against what the game expected." loading="lazy"></a><figcaption>Logbook: coach jobs with rating, punctuality and expected income</figcaption></figure>
-  </div>
-</section>
 
-<section id="how">
-  <div class="rv"><span class="kicker">How it works</span>
-  <h2>Three parts, none of them complicated.</h2>
-  <p class="sub">A plugin, a key and two keys on your keyboard.</p></div>
-  <div class="three">
-    <div class="card rv"><span class="ico"><svg aria-hidden="true"><use href="#i-hud"/></svg></span><h3>1. The plugin</h3><p>One plugin file in the game's plugins folder, plus a small open-source framework (hry-core, MIT license) that lets plugins draw on screen. An installer copies both and asks before it touches anything.</p></div>
-    <div class="card rv" style="--d:.06s"><span class="ico b"><svg aria-hidden="true"><use href="#i-user"/></svg></span><h3>2. Your key</h3><p>You need a license key. The plugin checks it with our license server when the game starts and every few hours. In between it works offline for up to a week, so a short outage never interrupts a drive.</p></div>
-    <div class="card rv" style="--d:.12s"><span class="ico g"><svg aria-hidden="true"><use href="#i-dash"/></svg></span><h3>3. The controls</h3><p>Delete opens the overlay window, which also gives you the mouse. F7 shows or hides the HUD. Both can be changed in the framework's key bind page.</p></div>
-  </div>
-  <div class="rv"><span class="kicker">Getting started</span>
-  <h2 style="font-size:clamp(26px,3.4vw,38px)">About two minutes.</h2></div>
-  <ol class="steps">
-    <li class="rv"><b>Create a free account</b><span>Confirm your email, then you will also type the password you chose. Your key is on the account page, together with the download and its SHA-256.</span></li>
-    <li class="rv" style="--d:.06s"><b>Install the plugin</b><span>Download the zip, extract it and run <code>Install.bat</code>. It asks before copying anything. If Windows shows "Windows protected your PC", choose More info &rarr; Run anyway, and check the hash shown on your account page.</span></li>
-    <li class="rv" style="--d:.12s"><b>Allow the SDK features</b><span>The first time you start the game it asks whether to allow "advanced SDK features". Choose Yes. Plugins need this to read telemetry.</span></li>
-    <li class="rv" style="--d:.18s"><b>Activate your key</b><span>Press <code>Delete</code> in the game, open the License tab, paste your key and press Activate. Your trial days start now. <code>F7</code> shows or hides the HUD.</span></li>
-  </ol>
-  <p class="fine" style="margin-top:22px"><a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs/blob/main/docs/installation.md">Open the full installation guide</a> &middot; no separate framework install is needed, because hry-core ships in the zip.</p>
-</section>
 
-<section id="pricing">
-  <div class="rv center"><span class="kicker">Pricing</span>
-  <h2>Simple pricing</h2>
-  <p class="sub">Try everything first. Continue only if you like it.</p></div>
-  <div class="price">
-    <div class="card rv"><h3>Free trial</h3><div class="big">14 days <small>free</small></div>
-      <ul><li>Everything included</li><li>The days start when you first use your key, not when you sign up</li><li>We email you before it ends</li></ul>
-      <a class="btn" href="https://unhistorical-subglobular-marhta.ngrok-free.dev/register">Start the trial <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-    <div class="card hl rv" style="--d:.08s"><h3>Subscription</h3><div class="big">$3 per month</div>
-      <ul><li>Continue without a break</li><li>One computer per key</li><li>Your account and settings are kept if you stop</li></ul>
-      <span class="fine">After the trial: $3 per month, paid by PayPal. No automatic renewal: each payment adds 30 days. Your key is extended by hand, usually within a day or two. <a href="terms.html">Terms</a> &middot; <a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs/blob/main/docs/licensing.md">How payment works</a>.</span></div>
-  </div>
-</section>
 
-<section id="good">
-  <div class="rv"><span class="kicker">Good to know</span>
-  <h2>Open and honest about this beta</h2>
-  <p class="sub">What works, what is still rough, and who is behind it.</p></div>
-  <ul class="honest">
-    <li class="rv"><b>Early software.</b> Version 0.6.0 is a beta. It has been run in the real game, but only by a small group so far, and the coach score thresholds are still estimates. Most of what is new in 0.6.0 has been tested with automated tests and a driving simulator, not yet with real drives, so expect rough edges. Report problems and expect updates.</li>
-    <li class="rv" style="--d:.04s"><b>Windows only.</b> The plugin uses the game's Windows plugin system.</li>
-    <li class="rv" style="--d:.04s"><b>Unsigned plugin.</b> Windows may warn about an unverified publisher because the DLL is not digitally signed. The zip's SHA-256 is shown on your account page so you can check the download before running the installer.</li>
-    <li class="rv"><b>Refunds.</b> Try everything for 14 days. If a paid key is not sorted out, contact us within 14 days for a fix or refund; see the <a href="terms.html">terms</a>.</li>
-    <li class="rv" style="--d:.04s"><b>Multiplayer is untested.</b> Check the rules of any multiplayer service before using any plugin on it. The plugin only reads telemetry and does not change gameplay.</li>
-    <li class="rv"><b>What we store.</b> Your email address, your key, and a one-way hash of your computer ID. The logbook, route maps, scores and settings stay on your computer; there is no analytics. The optional update notice asks which version is newest and sends only the plugin version and the game. You can delete your account at any time.</li>
-    <li class="rv" style="--d:.04s"><b>Who runs this.</b> Built and supported by TheCodingDad (Tison Klomp), an individual in the Netherlands. See the <a href="legal-notice.html">legal notice</a>.</li>
-    <li class="rv"><b>Not affiliated with SCS Software.</b> This is an independent plugin. Euro Truck Simulator 2 and American Truck Simulator are trademarks of SCS Software.</li>
-  </ul>
-</section>
 
-<section id="faq">
-  <div class="rv center"><span class="kicker">FAQ</span>
-  <h2>Frequently asked questions</h2></div>
-  <div class="faq rv">
-  <details><summary>What do I need?</summary><p>Euro Truck Simulator 2 or American Truck Simulator on Windows. The installer adds the plugin and the small open-source framework it runs on.</p></details>
-  <details><summary>Does it support the ETS2 Coaches DLC?</summary><p>Yes. During a coach job the Dashboard shows passenger satisfaction with a chart of how it developed, the current stop, the timetable with delays, a punctuality score, boarding and alighting counts and the expected income. The HUD changes too: instead of speed, gear and rpm it shows the next stop with its arrival time, the passengers' rating and your on-time score, and shows the speed only when you are over the limit (it can be turned off). When the job ends it is saved in the logbook with the rating, punctuality and passengers. The coach job features are new and being tuned. If you load a save already mid-job, the game may not send the stop details; the plugin still detects the coach job and shows satisfaction. Start a coach job after launching ETS2 for the full details.</p></details>
-  <details><summary>Why is there no speedometer on the HUD during a job?</summary><p>The truck and the coach already have a speedometer and turn signals in the cab. While you are on a delivery or a coach job the HUD shows what the cab does not: where you are going, the deadline or the timetable, how the cargo or the passengers are doing, and the fuel. The speed and the limit sign appear only when you are over the limit. With no job you get the classic speedometer HUD. Each job HUD can be switched off in Settings.</p></details>
-  <details><summary>What happens when the trial ends?</summary><p>The key stops and we send you an email. Your account stays, and you can continue with a subscription whenever you like.</p></details>
-  <details><summary>How does payment work?</summary><p>You pay $3 to our PayPal.me link from your account page, press "I have paid" and enter the transaction ID. We check it and extend your key by 30 days, usually within a day or two. Nothing is charged automatically. If something is wrong, contact us within 14 days for a fix or refund. <a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs/blob/main/docs/licensing.md">Full payment guide</a>.</p></details>
-  <details><summary>Windows says "Windows protected your PC": is this safe?</summary><p>The plugin is not digitally signed yet. If you downloaded the zip from your account page, choose More info &rarr; Run anyway and compare its SHA-256 with the hash shown there. Signing is planned.</p></details>
-  <details><summary>The license site shows an ngrok "Visit Site" warning</summary><p>The site runs through a free ngrok tunnel, which shows an anti-abuse page once per browser every 7 days. Click Visit Site to continue. The plugin's own license checks are not affected.</p></details>
-  <details><summary>How many computers can use one key?</summary><p>One. If you get a new computer, contact support and the key can be moved.</p></details>
-  <details><summary>Does it need internet while I drive?</summary><p>It checks in when the game starts and every few hours. In between it works offline for up to a week. The License tab shows your key's days and you can press "Check again".</p></details>
-  <details><summary>What if the license server is offline?</summary><p>A working license keeps running offline for up to a week. Brief outages can happen because the server runs from a home PC. Try again later and use "Check again" on the License tab.</p></details>
-  <details><summary>Does it work in multiplayer?</summary><p>That has not been tested yet. Check the rules of the service you play on first.</p></details>
-  <details><summary>Where is my logbook kept?</summary><p>On your own computer in <code>%LOCALAPPDATA%\TcdCoDriver\logbook.tsv</code>, with every finished delivery and coach job. The route of each recent trip is in the <code>traces</code> folder next to it (the newest 150 are kept). You can export a CSV in any language from the Logbook tab. An online copy is planned for later.</p></details>
-  <details><summary>What is new in 0.6.0?</summary><p>Every page of the window has been redesigned: a header with the key numbers, gauges, charts, icons and controls made for this window. Home shows what you are doing right now, your week day by day and a twelve week trend; the Dashboard shows the route between the two cities with your truck on it, lamps for the controls and a gauge for every instrument; the Coach page shows where the time went, how you used the pedals and the engine, all tips on request and your driving band on the speed chart. Checks are grouped by where they are done with an OK, Defect or Skip choice on each item; Trucks has a condition ring, a fuel tank, six gauges and a card per trailer. The Logbook has freight and coach filters and net income, Insights shows where the money goes as a ring, and Profile has lifetime totals and twelve weeks of activity. Settings now uses the whole window, with live theme previews and a picture of the screen to place the HUD. You can also switch on the community board in Settings to show your level, title, badges and a few totals under a name you choose; it is off until you turn it on, and turning it off removes you. Older logbooks and settings load as they are.</p></details>
-  <details><summary>What is new in 0.5.0?</summary><p>A pre trip inspection checklist that opens with each job. With TM Real Walk installed you get a walkaround list for the outside of the truck or coach; without it you get a driver seat list of what you can see from the cab or read from telemetry. TCD does not add walking, so nothing competes with Real Walk. On foot, F6 opens a keyboard only checklist that needs no mouse: F5 marks OK, F4 marks a defect, PageUp/PageDown move. Checks fill themselves in where the game gives a reading, your own decisions are kept, and the result feeds the coach, the logbook and a defect ledger that flags a fault which keeps coming back. You can write the trip down from start to end, note the odometer, check the tachograph and plan your rest as part of the routine. Older logbooks and settings load as they are.</p></details>
-  <details><summary>What is new in 0.4.0?</summary><p>A live trip assistant, a route map and charts for every trip, a deeper driving coach (steering, gears, brake heat, parking, rough roads), a Home page, Insights and Profile with a driver level and weekly challenges, a compare view, six colour themes, a layout editor for the HUD, pop-up cards for fines and tolls, a large summary when you stop, an arrangeable dashboard, settings profiles, a trip card you can share and an update notice. Older logbooks and settings load as they are.</p></details>
-  <details><summary>Can I move the parts of the HUD?</summary><p>Yes. In Settings choose "Arrange the HUD", then drag each part where you want it and use the sliders to resize or hide it. "Reset the layout" puts everything back. You can also save a whole setup as a named profile and switch between profiles.</p></details>
-  <details><summary>What does the update notice send?</summary><p>It asks the license server which version is newest and sends only the plugin version and the game: no key, no computer code, no logbook data. Nothing is stored about the request. If a newer version is available a notice appears in the window; you can turn the check off in Settings.</p></details>
-  <details><summary>What is the trip card?</summary><p>In the logbook, "Share trip card" saves a small page of one trip (the route, the score and the money) in your Documents folder and copies a short text to the clipboard. It is a file on your computer; nothing is uploaded.</p></details>
-  <details><summary>How do I uninstall it?</summary><p>Run <code>Uninstall.bat</code> from the extracted zip. It removes only the plugin file and asks before touching your logbook or settings. See the <a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs/blob/main/docs/installation.md">installation guide</a>.</p></details>
-  <details><summary>How do I get help?</summary><p>Use the contact form on this site. Attach the end of <code>Documents\hry_core\ets2\hry_core.log</code> (or <code>...\ats\hry_core.log</code>) right after the problem, plus a screenshot. Do not post keys or email addresses in public GitHub issues.</p></details>
-  </div>
+
+
+
+
+
+
+
+
+
+<section id="explore">
+  <div class="rv"><span class="kicker">Explore</span>
+  <h2>One page per topic</h2>
+  <p class="sub">Short pages, no endless scroll. Pick what you need.</p></div>
+  <div class="bento"><div class="card s3 rv" style="--d:.0s"><span class="ico"><svg aria-hidden="true"><use href="#i-info"/></svg></span><h3><a href="about/">What it is <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></h3><p>A small plugin, not another app. What it reads and what it shows.</p></div><div class="card s3 rv" style="--d:.3s"><span class="ico"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span><h3><a href="features/">Features <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></h3><p>The HUD, trip assistant, coach, logbook, dashboard and more.</p></div><div class="card s3 rv" style="--d:.6s"><span class="ico"><svg aria-hidden="true"><use href="#i-dash"/></svg></span><h3><a href="workshop/">Workshop mods <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></h3><p>The standalone Co Driver Add-On cab screen for ETS2.</p></div><div class="card s3 rv" style="--d:.9s"><span class="ico"><svg aria-hidden="true"><use href="#i-route"/></svg></span><h3><a href="screens/">Screenshots <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></h3><p>A look inside the window and the HUD, with sample data.</p></div><div class="card s3 rv" style="--d:.12s"><span class="ico"><svg aria-hidden="true"><use href="#i-hud"/></svg></span><h3><a href="how/">How it works <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></h3><p>The plugin, your key and the two keyboard controls.</p></div><div class="card s3 rv" style="--d:.15s"><span class="ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><h3><a href="pricing/">Pricing <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></h3><p>Free for the trial, then a simple monthly key.</p></div><div class="card s3 rv" style="--d:.18s"><span class="ico"><svg aria-hidden="true"><use href="#i-check"/></svg></span><h3><a href="good/">Good to know <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></h3><p>Honest limits: unsigned plugin, home server and what is still new.</p></div><div class="card s3 rv" style="--d:.21s"><span class="ico"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h3><a href="faq/">FAQ <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></h3><p>The questions people ask most, answered in one place.</p></div></div>
 </section>
 
 <div class="final rv">
@@ -287,8 +138,8 @@
         <p>Built on <a style="display:inline;padding:0" href="https://github.com/Hary309/hry-core">hry-core</a> by Piotr Krupa (MIT license), Dear ImGui by Omar Cornut and MinHook by Tsuda Kageyu.</p>
       </div>
       <div>
-        <b>On this page</b>
-        <a href="#about">What it is</a><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="community/">Community</a>
+        <b>On this site</b>
+        <a href="about/">What it is</a><a href="features/">Features</a><a href="workshop/">Workshop mods</a><a href="screens/">Screenshots</a><a href="how/">How it works</a><a href="pricing/">Pricing</a><a href="faq/">FAQ</a><a href="community/">Community</a>
       </div>
       <div>
         <b>Legal and help</b>

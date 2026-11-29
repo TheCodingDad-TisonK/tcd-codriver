@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>FAQ - TCD Co-Driver</title>
+<meta name="description" content="FAQ for TCD Co-Driver, a co-driver plugin for Euro Truck Simulator 2 and American Truck Simulator.">
+<meta name="theme-color" content="#070a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5a524'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='800' font-size='12' text-anchor='middle' fill='%231a1102'%3ETCD%3C/text%3E%3C/svg%3E">
+<script>(function(){var r=document.documentElement,t=null;r.className+=' js';try{t=localStorage.getItem('tcd-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}r.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="assets/site.css?v=fc1772e9">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-hud" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="2.6"/><path d="M8 20.5h8M12 17v3.5"/><path d="M7 12.5l2.5-3 2.5 2 3-3.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5h6.6L10 21.5l8.5-11h-6.6z"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="5.5" r="2.2"/><path d="M6 16.3V10a3.5 3.5 0 0 1 3.5-3.5H15.8"/><path d="M8.2 18.5H15a3 3 0 0 0 3-3V7.7"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.8 16.5a8.4 8.4 0 1 1 16.4 0"/><path d="M12 16l4.2-5.4"/><circle cx="12" cy="16" r="1.4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.5 20.5V11M10.5 20.5V4M16.5 20.5v-6.5M2.5 20.5h19"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M8 7.5h8M8 11.5h6"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-3.5M16 21v-3.5"/><circle cx="8.5" cy="14.3" r=".9"/><circle cx="15.5" cy="14.3" r=".9"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3.5" width="8" height="7.5" rx="2"/><rect x="13" y="3.5" width="8" height="4.5" rx="2"/><rect x="13" y="10" width="8" height="10.5" rx="2"/><rect x="3" y="13" width="8" height="7.5" rx="2"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.3 0 1.8-1 1.3-1.9-.5-1 .1-2.2 1.3-2.2H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.6" cy="11" r="1"/><circle cx="10.3" cy="7.4" r="1"/><circle cx="14.8" cy="7.4" r="1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+</defs></svg>
+<header class="site scrolled">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">TCD</span>TCD Co-Driver</a>
+    <nav id="nav" aria-label="Main">
+      <a href="about/">What it is</a><a href="features/">Features</a><a href="workshop/">Workshop mods</a><a href="screens/">Screenshots</a><a href="how/">How it works</a><a href="pricing/">Pricing</a><a href="faq/">FAQ</a><a href="community/">Community</a><a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs">Docs</a><a href="contact.html">Contact</a>
+      <a class="btn small" href="https://unhistorical-subglobular-marhta.ngrok-free.dev/register">Get a free key</a>
+      
+    </nav>
+    <div class="bar-tools"><button class="theme-btn" type="button" aria-label="Switch to light theme" title="Switch between dark and light"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg></button><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="#i-menu"/></svg></button></div>
+  </div>
+</header>
+<main class="page wrap">
+<h1>FAQ</h1>
+<section id="faq">
+  <div class="rv center"><span class="kicker">FAQ</span>
+  <h2>Frequently asked questions</h2></div>
+  <div class="faq rv">
+  <details><summary>What do I need?</summary><p>Euro Truck Simulator 2 or American Truck Simulator on Windows. The installer adds the plugin and the small open-source framework it runs on.</p></details>
+  <details><summary>Does it support the ETS2 Coaches DLC?</summary><p>Yes. During a coach job the Dashboard shows passenger satisfaction with a chart of how it developed, the current stop, the timetable with delays, a punctuality score, boarding and alighting counts and the expected income. The HUD changes too: instead of speed, gear and rpm it shows the next stop with its arrival time, the passengers' rating and your on-time score, and shows the speed only when you are over the limit (it can be turned off). When the job ends it is saved in the logbook with the rating, punctuality and passengers. The coach job features are new and being tuned. If you load a save already mid-job, the game may not send the stop details; the plugin still detects the coach job and shows satisfaction. Start a coach job after launching ETS2 for the full details.</p></details>
+  <details><summary>Why is there no speedometer on the HUD during a job?</summary><p>The truck and the coach already have a speedometer and turn signals in the cab. While you are on a delivery or a coach job the HUD shows what the cab does not: where you are going, the deadline or the timetable, how the cargo or the passengers are doing, and the fuel. The speed and the limit sign appear only when you are over the limit. With no job you get the classic speedometer HUD. Each job HUD can be switched off in Settings.</p></details>
+  <details><summary>What happens when the trial ends?</summary><p>The key stops and we send you an email. Your account stays, and you can continue with a subscription whenever you like.</p></details>
+  <details><summary>How does payment work?</summary><p>You pay $3 to our PayPal.me link from your account page, press "I have paid" and enter the transaction ID. We check it and extend your key by 30 days, usually within a day or two. Nothing is charged automatically. If something is wrong, contact us within 14 days for a fix or refund. <a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs/blob/main/docs/licensing.md">Full payment guide</a>.</p></details>
+  <details><summary>Windows says "Windows protected your PC": is this safe?</summary><p>The plugin is not digitally signed yet. If you downloaded the zip from your account page, choose More info &rarr; Run anyway and compare its SHA-256 with the hash shown there. Signing is planned.</p></details>
+  <details><summary>The license site shows an ngrok "Visit Site" warning</summary><p>The site runs through a free ngrok tunnel, which shows an anti-abuse page once per browser every 7 days. Click Visit Site to continue. The plugin's own license checks are not affected.</p></details>
+  <details><summary>How many computers can use one key?</summary><p>One. If you get a new computer, contact support and the key can be moved.</p></details>
+  <details><summary>Does it need internet while I drive?</summary><p>It checks in when the game starts and every few hours. In between it works offline for up to a week. The License tab shows your key's days and you can press "Check again".</p></details>
+  <details><summary>What if the license server is offline?</summary><p>A working license keeps running offline for up to a week. Brief outages can happen because the server runs from a home PC. Try again later and use "Check again" on the License tab.</p></details>
+  <details><summary>Does it work in multiplayer?</summary><p>That has not been tested yet. Check the rules of the service you play on first.</p></details>
+  <details><summary>Where is my logbook kept?</summary><p>On your own computer in <code>%LOCALAPPDATA%\TcdCoDriver\logbook.tsv</code>, with every finished delivery and coach job. The route of each recent trip is in the <code>traces</code> folder next to it (the newest 150 are kept). You can export a CSV in any language from the Logbook tab. An online copy is planned for later.</p></details>
+  <details><summary>What is new in 0.6.0?</summary><p>Every page of the window has been redesigned: a header with the key numbers, gauges, charts, icons and controls made for this window. Home shows what you are doing right now, your week day by day and a twelve week trend; the Dashboard shows the route between the two cities with your truck on it, lamps for the controls and a gauge for every instrument; the Coach page shows where the time went, how you used the pedals and the engine, all tips on request and your driving band on the speed chart. Checks are grouped by where they are done with an OK, Defect or Skip choice on each item; Trucks has a condition ring, a fuel tank, six gauges and a card per trailer. The Logbook has freight and coach filters and net income, Insights shows where the money goes as a ring, and Profile has lifetime totals and twelve weeks of activity. Settings now uses the whole window, with live theme previews and a picture of the screen to place the HUD. You can also switch on the community board in Settings to show your level, title, badges and a few totals under a name you choose; it is off until you turn it on, and turning it off removes you. Older logbooks and settings load as they are.</p></details>
+  <details><summary>What is new in 0.5.0?</summary><p>A pre trip inspection checklist that opens with each job. With TM Real Walk installed you get a walkaround list for the outside of the truck or coach; without it you get a driver seat list of what you can see from the cab or read from telemetry. TCD does not add walking, so nothing competes with Real Walk. On foot, F6 opens a keyboard only checklist that needs no mouse: F5 marks OK, F4 marks a defect, PageUp/PageDown move. Checks fill themselves in where the game gives a reading, your own decisions are kept, and the result feeds the coach, the logbook and a defect ledger that flags a fault which keeps coming back. You can write the trip down from start to end, note the odometer, check the tachograph and plan your rest as part of the routine. Older logbooks and settings load as they are.</p></details>
+  <details><summary>What is new in 0.4.0?</summary><p>A live trip assistant, a route map and charts for every trip, a deeper driving coach (steering, gears, brake heat, parking, rough roads), a Home page, Insights and Profile with a driver level and weekly challenges, a compare view, six colour themes, a layout editor for the HUD, pop-up cards for fines and tolls, a large summary when you stop, an arrangeable dashboard, settings profiles, a trip card you can share and an update notice. Older logbooks and settings load as they are.</p></details>
+  <details><summary>Can I move the parts of the HUD?</summary><p>Yes. In Settings choose "Arrange the HUD", then drag each part where you want it and use the sliders to resize or hide it. "Reset the layout" puts everything back. You can also save a whole setup as a named profile and switch between profiles.</p></details>
+  <details><summary>What does the update notice send?</summary><p>It asks the license server which version is newest and sends only the plugin version and the game: no key, no computer code, no logbook data. Nothing is stored about the request. If a newer version is available a notice appears in the window; you can turn the check off in Settings.</p></details>
+  <details><summary>What is the trip card?</summary><p>In the logbook, "Share trip card" saves a small page of one trip (the route, the score and the money) in your Documents folder and copies a short text to the clipboard. It is a file on your computer; nothing is uploaded.</p></details>
+  <details><summary>How do I uninstall it?</summary><p>Run <code>Uninstall.bat</code> from the extracted zip. It removes only the plugin file and asks before touching your logbook or settings. See the <a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs/blob/main/docs/installation.md">installation guide</a>.</p></details>
+  <details><summary>How do I get help?</summary><p>Use the contact form on this site. Attach the end of <code>Documents\hry_core\ets2\hry_core.log</code> (or <code>...\ats\hry_core.log</code>) right after the problem, plus a screenshot. Do not post keys or email addresses in public GitHub issues.</p></details>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:14px"><span class="mark" aria-hidden="true">TCD</span>TCD Co-Driver</a>
+        <p><span class="status"><span class="dot" aria-hidden="true"></span>Early version 0.6.0</span></p>
+      </div>
+      <div>
+        <b>On the site</b>
+        <a href="about/">What it is</a><a href="features/">Features</a><a href="workshop/">Workshop mods</a><a href="screens/">Screenshots</a><a href="how/">How it works</a><a href="pricing/">Pricing</a><a href="faq/">FAQ</a><a href="community/">Community</a>
+      </div>
+      <div>
+        <b>Legal and help</b>
+        <a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="legal-notice.html">Legal notice</a><a href="contact.html">Contact</a><a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs">Documentation</a><a href="https://github.com/TheCodingDad-TisonK/tcd-codriver/issues">Report a problem</a>
+      </div>
+    </div>
+    <div class="legal-line"><span>Not affiliated with SCS Software. Euro Truck Simulator 2 and American Truck Simulator are trademarks of SCS Software.</span></div>
+  </div>
+</footer>
+<script>
+(function () {
+  var d = document;
+  var btn = d.querySelector('.menu-btn'), nav = d.getElementById('nav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } });
+  }
+  // dark or light: the choice is remembered in this browser; without one the page follows the system setting
+  var tbtn = d.querySelector('.theme-btn'), meta = d.querySelector('meta[name="theme-color"]'), root = d.documentElement, saved = false;
+  try { saved = !!localStorage.getItem('tcd-theme'); } catch (e) { saved = false; }
+  function paintTheme(t) {
+    root.setAttribute('data-theme', t);
+    if (meta) meta.setAttribute('content', t === 'light' ? '#f5f6f9' : '#070a0f');
+    if (tbtn) tbtn.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+  paintTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  if (tbtn) {
+    tbtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.classList.add('theming'); tbtn.classList.remove('spin'); void tbtn.offsetWidth; tbtn.classList.add('spin');
+      paintTheme(next);
+      try { localStorage.setItem('tcd-theme', next); saved = true; } catch (e) { saved = false; }
+      window.setTimeout(function () { root.classList.remove('theming'); }, 450);
+    });
+  }
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: light)');
+    var follow = function (e) { if (!saved) paintTheme(e.matches ? 'light' : 'dark'); };
+    if (mq.addEventListener) mq.addEventListener('change', follow); else if (mq.addListener) mq.addListener(follow);
+  }
+})();
+</script>
+</body>
+</html>
