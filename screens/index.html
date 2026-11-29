@@ -200,6 +200,13 @@
   function setStatus(text){ status.textContent=text||""; }
   function showBadge(){ badge.textContent=unread>9?"9+":String(unread); badge.style.display=unread?"block":"none"; }
   function clearBadge(){ unread=0; showBadge(); }
+  function startNew(message){
+    try { localStorage.removeItem("tcd_chat"); } catch (e) {}
+    token = null; threadId = null; lastSeq = 0;
+    if (poll) { clearInterval(poll); poll = null; }
+    intro();
+    setStatus(message || "We usually reply within a day.");
+  }
 
   function intro(){
     composerBox.innerHTML = "";
@@ -249,7 +256,7 @@
     });
     form.querySelector("[data-close]").addEventListener("click", function(){
       apiFetch("/api/chat/threads/"+encodeURIComponent(threadId)+"/close",{method:"POST",body:{token:token}})
-        .then(function(){ setStatus("Chat closed. Thank you!"); form.remove(); })
+        .then(function(){ startNew("Chat closed. Start a new one whenever you need."); })
         .catch(function(err){ setStatus(err.message||"Could not close chat"); });
     });
     composerBox.appendChild(form);
@@ -263,7 +270,14 @@
         body.innerHTML="";
         (j.messages||[]).forEach(addMessage);
         if(!body.querySelector(".msg")) { var e=document.createElement("div"); e.className="empty"; e.textContent="Your message is with the support team."; body.appendChild(e); }
-        if(j.status==="closed"){ setStatus("This chat is closed."); } else { composer(); setStatus(""); }
+        if(j.status==="closed"){
+          composerBox.innerHTML = "";
+          var again = document.createElement("button");
+          again.className = "btn"; again.type = "button"; again.textContent = "Start a new chat";
+          again.addEventListener("click", function(){ startNew(); });
+          composerBox.appendChild(again);
+          setStatus("This chat is closed.");
+        } else { composer(); setStatus(""); }
       })
       .catch(function(err){ body.innerHTML=""; setStatus(err.message||"Could not load chat"); });
   }
