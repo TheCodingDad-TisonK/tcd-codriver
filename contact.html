@@ -113,8 +113,8 @@
   } else { rv.forEach(function (el) { el.classList.add('in'); }); }
 })();
 </script>
-&lt;!-- TCD support chat widget. Injected into every public page by build.js. --&gt;
-&lt;style&gt;
+<!-- TCD support chat widget. Injected into every public page by build.js. -->
+<style>
 #tcd-chat{position:fixed;right:18px;bottom:18px;z-index:90;font:14px/1.45 Arial,Helvetica,sans-serif;color:#e8edf5}
 #tcd-chat *{box-sizing:border-box}
 #tcd-chat .launch{width:54px;height:54px;border:0;border-radius:50%;background:#f5a524;color:#1a1102;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.32)}
@@ -137,120 +137,120 @@
 #tcd-chat .status{color:#9aa7ba;font-size:12px;padding:0 12px 10px}
 #tcd-chat .empty{color:#9aa7ba;font-size:13px;text-align:center;padding:18px 6px}
 @media(max-width:520px){#tcd-chat .panel{width:calc(100vw - 36px)}}
-&lt;/style&gt;
-&lt;div id=&quot;tcd-chat&quot;&gt;
-  &lt;button class=&quot;launch&quot; type=&quot;button&quot; aria-label=&quot;Open support chat&quot; aria-expanded=&quot;false&quot;&gt;?&lt;/button&gt;
-  &lt;span class=&quot;badge&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
-  &lt;section class=&quot;panel&quot; aria-label=&quot;Support chat&quot;&gt;
-    &lt;div class=&quot;head&quot;&gt;&lt;b&gt;Support chat&lt;/b&gt;&lt;button class=&quot;close&quot; type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;&amp;times;&lt;/button&gt;&lt;/div&gt;
-    &lt;div class=&quot;body&quot;&gt;&lt;/div&gt;
-    &lt;div class=&quot;status&quot;&gt;&lt;/div&gt;
-  &lt;/section&gt;
-&lt;/div&gt;
-&lt;script&gt;
+</style>
+<div id="tcd-chat">
+  <button class="launch" type="button" aria-label="Open support chat" aria-expanded="false">?</button>
+  <span class="badge" aria-hidden="true"></span>
+  <section class="panel" aria-label="Support chat">
+    <div class="head"><b>Support chat</b><button class="close" type="button" aria-label="Close">&times;</button></div>
+    <div class="body"></div>
+    <div class="status"></div>
+  </section>
+</div>
+<script>
 (function(){
   var API = 'https://unhistorical-subglobular-marhta.ngrok-free.dev';
-  var root = document.getElementById(&quot;tcd-chat&quot;);
+  var root = document.getElementById("tcd-chat");
   if (!root || !API) return;
-  var body = root.querySelector(&quot;.body&quot;), status = root.querySelector(&quot;.status&quot;);
-  var launch = root.querySelector(&quot;.launch&quot;), close = root.querySelector(&quot;.close&quot;), badge = root.querySelector(&quot;.badge&quot;);
+  var body = root.querySelector(".body"), status = root.querySelector(".status");
+  var launch = root.querySelector(".launch"), close = root.querySelector(".close"), badge = root.querySelector(".badge");
   var token = null, threadId = null, lastSeq = 0, source = null, poll = null, unread = 0;
 
-  function esc(s){ var d=document.createElement(&quot;div&quot;); d.textContent=s==null?&quot;&quot;:String(s); return d.innerHTML; }
-  function save(){ try{ localStorage.setItem(&quot;tcd_chat&quot;, JSON.stringify({token:token,id:threadId})); }catch(e){} }
-  function load(){ try{ var v=JSON.parse(localStorage.getItem(&quot;tcd_chat&quot;)||&quot;null&quot;); if(v&amp;&amp;v.token&amp;&amp;v.id){token=v.token;threadId=v.id;} }catch(e){} }
-  function setStatus(text){ status.textContent=text||&quot;&quot;; }
-  function showBadge(){ badge.textContent=unread&gt;9?&quot;9+&quot;:String(unread); badge.style.display=unread?&quot;block&quot;:&quot;none&quot;; }
+  function esc(s){ var d=document.createElement("div"); d.textContent=s==null?"":String(s); return d.innerHTML; }
+  function save(){ try{ localStorage.setItem("tcd_chat", JSON.stringify({token:token,id:threadId})); }catch(e){} }
+  function load(){ try{ var v=JSON.parse(localStorage.getItem("tcd_chat")||"null"); if(v&&v.token&&v.id){token=v.token;threadId=v.id;} }catch(e){} }
+  function setStatus(text){ status.textContent=text||""; }
+  function showBadge(){ badge.textContent=unread>9?"9+":String(unread); badge.style.display=unread?"block":"none"; }
   function clearBadge(){ unread=0; showBadge(); }
 
   function intro(){
-    body.innerHTML = '&lt;form class=&quot;intro&quot;&gt;'+
-      '&lt;label class=&quot;field&quot;&gt;&lt;span&gt;Your name&lt;/span&gt;&lt;input name=&quot;name&quot; maxlength=&quot;60&quot; required&gt;&lt;/label&gt;'+
-      '&lt;label class=&quot;field&quot;&gt;&lt;span&gt;Email (optional, for a reply by mail)&lt;/span&gt;&lt;input name=&quot;email&quot; type=&quot;email&quot; maxlength=&quot;120&quot;&gt;&lt;/label&gt;'+
-      '&lt;label class=&quot;field&quot;&gt;&lt;span&gt;How can we help?&lt;/span&gt;&lt;textarea name=&quot;message&quot; maxlength=&quot;2000&quot; required&gt;&lt;/textarea&gt;&lt;/label&gt;'+
-      '&lt;div style=&quot;position:absolute;left:-9999px&quot; aria-hidden=&quot;true&quot;&gt;&lt;label&gt;Leave this empty&lt;input name=&quot;website&quot; tabindex=&quot;-1&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;&lt;/div&gt;'+
-      '&lt;button class=&quot;btn&quot; type=&quot;submit&quot;&gt;Start chat&lt;/button&gt;&lt;/form&gt;';
-    setStatus(&quot;We usually reply within a day.&quot;);
-    body.querySelector(&quot;form&quot;).addEventListener(&quot;submit&quot;, function(e){
+    body.innerHTML = '<form class="intro">'+
+      '<label class="field"><span>Your name</span><input name="name" maxlength="60" required></label>'+
+      '<label class="field"><span>Email (optional, for a reply by mail)</span><input name="email" type="email" maxlength="120"></label>'+
+      '<label class="field"><span>How can we help?</span><textarea name="message" maxlength="2000" required></textarea></label>'+
+      '<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>'+
+      '<button class="btn" type="submit">Start chat</button></form>';
+    setStatus("We usually reply within a day.");
+    body.querySelector("form").addEventListener("submit", function(e){
       e.preventDefault();
-      var f=e.target, btn=f.querySelector(&quot;button&quot;);
-      btn.disabled=true; setStatus(&quot;Starting…&quot;);
-      fetch(API+&quot;/api/chat/threads&quot;,{method:&quot;POST&quot;,headers:{&quot;Content-Type&quot;:&quot;application/json&quot;},body:JSON.stringify({
+      var f=e.target, btn=f.querySelector("button");
+      btn.disabled=true; setStatus("Starting…");
+      fetch(API+"/api/chat/threads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
         name:f.name.value.trim(), email:f.email.value.trim(), message:f.message.value.trim(), website:f.website.value
-      })}).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||&quot;Could not start chat&quot;); return j; }); })
+      })}).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||"Could not start chat"); return j; }); })
       .then(function(j){ token=j.token; threadId=j.id; lastSeq=j.seq||0; save(); conversation(); listen(); })
-      .catch(function(err){ setStatus(err.message||&quot;Could not start chat&quot;); btn.disabled=false; });
+      .catch(function(err){ setStatus(err.message||"Could not start chat"); btn.disabled=false; });
     });
   }
 
   function addMessage(m){
-    var old=body.querySelector(&quot;.empty&quot;); if(old) old.remove();
-    var el=document.createElement(&quot;div&quot;);
-    el.className=&quot;msg &quot;+(m.author===&quot;visitor&quot;?&quot;visitor&quot;:&quot;admin&quot;);
+    var old=body.querySelector(".empty"); if(old) old.remove();
+    var el=document.createElement("div");
+    el.className="msg "+(m.author==="visitor"?"visitor":"admin");
     el.textContent=m.text;
-    var meta=document.createElement(&quot;div&quot;); meta.className=&quot;meta&quot;;
-    meta.textContent=(m.author===&quot;visitor&quot;?&quot;You&quot;:&quot;Support&quot;)+&quot; · &quot;+new Date(m.created_at).toLocaleString();
+    var meta=document.createElement("div"); meta.className="meta";
+    meta.textContent=(m.author==="visitor"?"You":"Support")+" · "+new Date(m.created_at).toLocaleString();
     el.appendChild(meta); body.appendChild(el); body.scrollTop=body.scrollHeight;
-    if(m.seq&gt;lastSeq) lastSeq=m.seq;
-    if(m.author!==&quot;visitor&quot; &amp;&amp; !root.classList.contains(&quot;open&quot;)){ unread++; showBadge(); }
+    if(m.seq>lastSeq) lastSeq=m.seq;
+    if(m.author!=="visitor" && !root.classList.contains("open")){ unread++; showBadge(); }
   }
 
   function composer(){
-    var form=document.createElement(&quot;form&quot;);
-    form.innerHTML='&lt;textarea name=&quot;text&quot; maxlength=&quot;2000&quot; placeholder=&quot;Write a message…&quot; required&gt;&lt;/textarea&gt;'+
-      '&lt;div style=&quot;display:flex;gap:8px;margin-top:8px&quot;&gt;&lt;button class=&quot;btn&quot; type=&quot;submit&quot;&gt;Send&lt;/button&gt;'+
-      '&lt;button class=&quot;btn&quot; type=&quot;button&quot; data-close style=&quot;background:#101825;color:#9aa7ba;border:1px solid #263247&quot;&gt;End chat&lt;/button&gt;&lt;/div&gt;';
-    form.addEventListener(&quot;submit&quot;, function(e){
+    var form=document.createElement("form");
+    form.innerHTML='<textarea name="text" maxlength="2000" placeholder="Write a message…" required></textarea>'+
+      '<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" type="submit">Send</button>'+
+      '<button class="btn" type="button" data-close style="background:#101825;color:#9aa7ba;border:1px solid #263247">End chat</button></div>';
+    form.addEventListener("submit", function(e){
       e.preventDefault(); var t=form.text.value.trim(); if(!t) return;
-      form.text.value=&quot;&quot;; setStatus(&quot;Sending…&quot;);
-      fetch(API+&quot;/api/chat/threads/&quot;+encodeURIComponent(threadId)+&quot;/messages&quot;,{method:&quot;POST&quot;,headers:{&quot;Content-Type&quot;:&quot;application/json&quot;},body:JSON.stringify({token:token,text:t})})
-        .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||&quot;Could not send&quot;); return j; }); })
-        .then(function(j){ addMessage(j.message); setStatus(&quot;&quot;); })
-        .catch(function(err){ setStatus(err.message||&quot;Could not send&quot;); });
+      form.text.value=""; setStatus("Sending…");
+      fetch(API+"/api/chat/threads/"+encodeURIComponent(threadId)+"/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:token,text:t})})
+        .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||"Could not send"); return j; }); })
+        .then(function(j){ addMessage(j.message); setStatus(""); })
+        .catch(function(err){ setStatus(err.message||"Could not send"); });
     });
-    form.querySelector(&quot;[data-close]&quot;).addEventListener(&quot;click&quot;, function(){
-      fetch(API+&quot;/api/chat/threads/&quot;+encodeURIComponent(threadId)+&quot;/close&quot;,{method:&quot;POST&quot;,headers:{&quot;Content-Type&quot;:&quot;application/json&quot;},body:JSON.stringify({token:token})})
-        .then(function(){ setStatus(&quot;Chat closed. Thank you!&quot;); form.remove(); });
+    form.querySelector("[data-close]").addEventListener("click", function(){
+      fetch(API+"/api/chat/threads/"+encodeURIComponent(threadId)+"/close",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:token})})
+        .then(function(){ setStatus("Chat closed. Thank you!"); form.remove(); });
     });
     body.appendChild(form);
   }
 
   function conversation(){
-    body.innerHTML='&lt;div class=&quot;empty&quot;&gt;Loading conversation…&lt;/div&gt;';
-    fetch(API+&quot;/api/chat/threads/&quot;+encodeURIComponent(threadId)+&quot;?token=&quot;+encodeURIComponent(token))
-      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||&quot;Could not load chat&quot;); return j; }); })
+    body.innerHTML='<div class="empty">Loading conversation…</div>';
+    fetch(API+"/api/chat/threads/"+encodeURIComponent(threadId)+"?token="+encodeURIComponent(token))
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||"Could not load chat"); return j; }); })
       .then(function(j){
-        body.innerHTML=&quot;&quot;;
+        body.innerHTML="";
         (j.messages||[]).forEach(addMessage);
-        if(!body.querySelector(&quot;.msg&quot;)) { var e=document.createElement(&quot;div&quot;); e.className=&quot;empty&quot;; e.textContent=&quot;Your message is with the support team.&quot;; body.appendChild(e); }
-        if(j.status===&quot;closed&quot;){ setStatus(&quot;This chat is closed.&quot;); } else { composer(); setStatus(&quot;&quot;); }
+        if(!body.querySelector(".msg")) { var e=document.createElement("div"); e.className="empty"; e.textContent="Your message is with the support team."; body.appendChild(e); }
+        if(j.status==="closed"){ setStatus("This chat is closed."); } else { composer(); setStatus(""); }
       })
-      .catch(function(err){ body.innerHTML=&quot;&quot;; setStatus(err.message||&quot;Could not load chat&quot;); });
+      .catch(function(err){ body.innerHTML=""; setStatus(err.message||"Could not load chat"); });
   }
 
   function listen(){
     if(source) source.close(); if(poll) clearInterval(poll);
     try{
-      source=new EventSource(API+&quot;/api/chat/events?token=&quot;+encodeURIComponent(token)+&quot;&amp;after=&quot;+lastSeq);
-      source.onmessage=function(e){ try{ var m=JSON.parse(e.data); if(m.seq&gt;lastSeq) addMessage(m); }catch(x){} };
+      source=new EventSource(API+"/api/chat/events?token="+encodeURIComponent(token)+"&after="+lastSeq);
+      source.onmessage=function(e){ try{ var m=JSON.parse(e.data); if(m.seq>lastSeq) addMessage(m); }catch(x){} };
       source.onerror=function(){ source.close(); source=null; poll=setInterval(fetchNew,4000); };
     }catch(e){ poll=setInterval(fetchNew,4000); }
   }
   function fetchNew(){
-    fetch(API+&quot;/api/chat/threads/&quot;+encodeURIComponent(threadId)+&quot;?token=&quot;+encodeURIComponent(token)+&quot;&amp;after=&quot;+lastSeq)
+    fetch(API+"/api/chat/threads/"+encodeURIComponent(threadId)+"?token="+encodeURIComponent(token)+"&after="+lastSeq)
       .then(function(r){ return r.json(); }).then(function(j){ (j.messages||[]).forEach(addMessage); }).catch(function(){});
   }
 
-  launch.addEventListener(&quot;click&quot;, function(){
-    var open=!root.classList.contains(&quot;open&quot;);
-    root.classList.toggle(&quot;open&quot;,open);
-    launch.setAttribute(&quot;aria-expanded&quot;,open?&quot;true&quot;:&quot;false&quot;);
-    if(open){ clearBadge(); if(token&amp;&amp;threadId){ conversation(); listen(); } else intro(); }
+  launch.addEventListener("click", function(){
+    var open=!root.classList.contains("open");
+    root.classList.toggle("open",open);
+    launch.setAttribute("aria-expanded",open?"true":"false");
+    if(open){ clearBadge(); if(token&&threadId){ conversation(); listen(); } else intro(); }
   });
-  close.addEventListener(&quot;click&quot;, function(){ root.classList.remove(&quot;open&quot;); launch.setAttribute(&quot;aria-expanded&quot;,&quot;false&quot;); });
+  close.addEventListener("click", function(){ root.classList.remove("open"); launch.setAttribute("aria-expanded","false"); });
   load();
 })();
-&lt;/script&gt;
+</script>
 
 </body>
 </html>
