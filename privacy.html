@@ -64,9 +64,10 @@
   <li><strong>Support chat.</strong> If you start a chat on the website: your name, the optional email address you give, your messages, and a one-way hash of your IP address. The email address is optional; the chat works without it. The IP hash is used only to limit abuse. Each conversation has a random token that stays in your browser and is never stored as text on the server. <em>Why:</em> to answer your question and to stop automated abuse of the chat. <em>Basis:</em> our legitimate interest in answering questions and keeping the service available.</li>
   <li><strong>Activity records.</strong> A short record of important actions, such as sign-up, key activation, payment decisions and emails that could not be sent, with the account they belong to. <em>Why:</em> security and fixing problems. <em>Basis:</em> legitimate interest.</li>
   <li><strong>Community board (only if you switch it on).</strong> The community board is off until you switch it on in the plugin's settings. When it is on, the plugin sends the display name you choose, your driver level and title, your XP, how many badges you have earned, your average driving score, how many deliveries you have made and the distance delivered, your clean-job streaks and the game (ETS2 or ATS). It sends these with your signed license token, so the entry belongs to your key. The plugin sends an update when it starts and after each delivery. Anyone can see these details, and the day of the last update, on the community page of the website; your email address, key and computer code are never shown. <em>Why:</em> to show you on the board you chose to join. <em>Basis:</em> your consent, which you can withdraw at any time by switching the board off; that removes your entry from the server straight away.</li>
+  <li><strong>Trip sync (only if you switch it on).</strong> Trip sync is off until you switch it on in the plugin's settings. When it is on, the plugin uploads a one-line summary of each finished job: the score and grade, the distance, the fuel used and the money earned or lost. It does not upload the full logbook, the route traces, your settings or your driving tips. The summary is stored on the license server so your driving history is backed up. <em>Why:</em> to back up a compact record of your driving. <em>Basis:</em> your consent, which you can withdraw at any time by switching Trip sync off; nothing is sent while it is off.</li>
   <li><strong>Technical data.</strong> When you use the service, your IP address is used briefly in the server's memory to limit abuse (for example too many sign-in attempts). It is not stored in our database. The plugin's optional update notice asks the server which version is newest and sends only the plugin version and the game, no key and no computer code; nothing is stored about that request, and it can be switched off in the plugin's settings. If the server is reached through a network service such as ngrok or Tailscale, that service handles the connection.</li>
 </ul>
-<p>Your logbook, the details of each trip, the scores of each trip and your plugin settings stay on your own computer. TCD Co-Driver does not send them to us. The only exception is the short list of totals above, and only while you have the community board switched on. If we ever add online history, it will be optional and this policy will be updated first.</p>
+<p>Your full logbook, the details of each trip, the scores of each trip and your plugin settings stay on your own computer. TCD Co-Driver does not send them to us. The exceptions are the short list of totals above (community board) and the one-line trip summaries described above, and only while you have those options switched on. Both are off by default.</p>
 <p>We do not use advertising, analytics or tracking tools, and we do not sell your data.</p>
 
 <h2>3. Cookies</h2>
@@ -85,6 +86,7 @@
 <h2>5. How long we keep data</h2>
 <ul>
   <li>Account, key, computer codes and payment notes: until you delete your account. Deleting your account from your account page removes them straight away.</li>
+  <li>Trip sync summaries: kept with your account as your driving history. Deleting your account removes them; switching Trip sync off stops any further uploads.</li>
   <li>Community board entry: until you switch the board off or delete your account. While your key is not working, the entry is not shown.</li>
   <li>Posts in the discussions on the community page: on GitHub, until you or we delete them.</li>
   <li>Contact messages: until handled, then deleted after 12 months. If you delete your account we also delete messages sent with your email address.</li>
@@ -111,7 +113,7 @@
     <div class="foot">
       <div>
         <a class="brand" href="index.html" style="margin-bottom:14px"><span class="mark" aria-hidden="true">TCD</span>TCD Co-Driver</a>
-        <p><span class="status"><span class="dot" aria-hidden="true"></span>Early version 0.9.0</span></p>
+        <p><span class="status"><span class="dot" aria-hidden="true"></span>Beta 1.0.0</span></p>
       </div>
       <div>
         <b>On the site</b>
