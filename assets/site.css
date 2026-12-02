@@ -339,3 +339,11 @@ footer .links a{display:inline;padding:0;margin-right:2px;color:var(--muted)}
   .js nav a{padding:12px 14px}.js nav .btn{margin:6px 0 0;text-align:center}
 }
 @media (max-width:1240px){.float-win{right:0;bottom:-14%}}
+
+/* the full feature list on the features section */
+.allfeat{margin-top:18px}
+.allfeat-grid{display:grid;gap:22px 28px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));padding:4px 22px 22px}
+.allfeat h4{margin:0 0 8px;font:700 13px/1.2 var(--font);letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+.allfeat ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.allfeat li{position:relative;padding-left:18px;color:var(--muted);font-size:15px;line-height:1.4}
+.allfeat li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--good,#3dd68c)}
