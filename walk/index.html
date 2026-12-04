@@ -10,7 +10,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Walk around your truck - TCD Co-Driver</title>
-<meta name="description" content="Walk around your truck for TCD Co-Driver, a co-driver plugin for Euro Truck Simulator 2 and American Truck Simulator.">
+<meta name="description" content="Walk around your truck for TCD Co-Driver, a co-driver plugin for ETS2 and ATS.">
 <meta name="theme-color" content="#070a0f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5a524'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='800' font-size='12' text-anchor='middle' fill='%231a1102'%3ETCD%3C/text%3E%3C/svg%3E">
 <script>(function(){var r=document.documentElement,t=null;r.className+=' js';try{t=localStorage.getItem('tcd-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}r.setAttribute('data-theme',t)})();</script>
@@ -51,24 +51,18 @@
 <h1>Walk around your truck</h1>
 <section id="walk">
   <div class="rv"><span class="kicker">Walk</span>
-  <h2>Get out and walk around your truck.</h2>
-  <p class="sub">Park, press F9, step out. See the whole truck and the world around it, then get back in.</p></div>
+  <h2>Get out and walk round your truck.</h2>
+  <p class="sub">Park, press F9, step out.</p></div>
   <ol class="steps">
-    <li class="rv"><b>Park, then press F9</b><span>The walk only starts with the handbrake on (if it is off, a message on screen tells you). The seatbelt comes off, with a message at the top of the screen and the click of the buckle.</span></li>
-    <li class="rv" style="--d:.06s"><b>The screen fades while the world loads</b><span>A loading bar shows while the game loads the world around the truck, so you never see it pop in. Then you stand beside the driver's door, at eye height.</span></li>
-    <li class="rv" style="--d:.12s"><b>Walk around</b><span><code>W</code> <code>A</code> <code>S</code> <code>D</code> to walk, the mouse to look, <code>Shift</code> to sprint, <code>Ctrl</code> to crouch and <code>Space</code> to jump. These keys are hidden from the game while you walk, so they cannot steer the truck or set the handbrake.</span></li>
-    <li class="rv" style="--d:.15s"><b>Inspect the truck, the trailer and your garage</b><span>Stand at a tyre, at the hood, at the coupling or at the back of the trailer and press <code>I</code> to inspect it, or <code>O</code> to flag a problem. At your own garage <code>I</code> hands in your tachograph records. <a href="checks/">How the checks work</a>.</span></li>
-    <li class="rv" style="--d:.18s"><b>Press F9 again</b><span>The screen fades, you are back in the cab, the seatbelt goes on and the game gets its cab camera back. Then you drive on.</span></li>
+    <li class="rv"><b>Park and press F9</b><span>The handbrake has to be on. The seatbelt comes off and the screen fades while the world loads around the truck.</span></li>
+    <li class="rv" style="--d:.06s"><b>Walk around</b><span><code>W</code> <code>A</code> <code>S</code> <code>D</code> to walk, the mouse to look, <code>Shift</code> to sprint, <code>Ctrl</code> to crouch, <code>Space</code> to jump. These keys are kept away from the game, so they can't move the truck.</span></li>
+    <li class="rv" style="--d:.12s"><b>Inspect things</b><span>Press <code>I</code> at a marker on the truck or trailer, or at your garage. <a href="checks/">More on checks</a></span></li>
+    <li class="rv" style="--d:.18s"><b>Press F9 again</b><span>You are back in the cab with your seatbelt on.</span></li>
   </ol>
   <div class="gallery rv" style="margin-top:26px">
-    <figure data-label="The Walk page"><a href="assets/walk.png?v=a470190d" target="_blank" rel="noopener"><img src="assets/walk.png?v=a470190d" width="1180" height="820" alt="Preview of the Walk page in the TCD window (sample data): the status of the walk, the five steps with the current one marked, two switches for walk mode and seatbelt sounds, the keys and how it works." loading="lazy"></a><figcaption>The Walk page in the window: what the walk is doing now, how it works, the keys, and two switches. A preview with sample data.</figcaption></figure>
+    <figure data-label="The Walk page"><a href="assets/walk.png?v=a470190d" target="_blank" rel="noopener"><img src="assets/walk.png?v=a470190d" width="1180" height="820" alt="The Walk page in the TCD window, with sample data." loading="lazy"></a><figcaption>The Walk page in the window</figcaption></figure>
   </div>
-  <div class="three" style="margin-top:26px">
-    <div class="card rv"><span class="ico"><svg aria-hidden="true"><use href="#i-hud"/></svg></span><h3>What you see</h3><p>The whole truck, outside and in, and the world around it. The walker uses the game's own free camera, so nothing is faked: it is the real game from eye height beside the truck.</p></div>
-    <div class="card rv" style="--d:.06s"><span class="ico b"><svg aria-hidden="true"><use href="#i-check"/></svg></span><h3>What it needs</h3><p>Euro Truck Simulator 2 version 1.62 on a single player save, and the handbrake on. It is on from the start; switch it off on the Walk page, or with <code>walk=0</code> in settings.ini.</p></div>
-    <div class="card rv" style="--d:.12s"><span class="ico g"><svg aria-hidden="true"><use href="#i-info"/></svg></span><h3>Honest limits</h3><p>No collision yet, so you can walk through the truck and the trailer. The game shows its own small "far" camera preview in a corner while you walk. Online and convoy sessions have not been tried, and the passenger seat and the bunk are not available yet.</p></div>
-  </div>
-  <p class="fine" style="margin-top:22px">TM Real Walk, if you have it, does the walking itself and this walk mode switches off, so the two never fight for the camera or the keys. If F9 does nothing, a message on screen says why. <a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs/blob/main/docs/walk.md">Read the walk guide</a>.</p>
+  <p class="fine" style="margin-top:22px">Made for ETS2 1.62, single player. There is no collision yet, so you can walk through the truck. If you use TM Real Walk, it does the walking and this steps aside. <a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs/blob/main/docs/walk.md">Walk guide</a></p>
 </section>
 </main>
 <footer>

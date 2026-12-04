@@ -10,7 +10,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Real checks and the garage - TCD Co-Driver</title>
-<meta name="description" content="Real checks and the garage for TCD Co-Driver, a co-driver plugin for Euro Truck Simulator 2 and American Truck Simulator.">
+<meta name="description" content="Real checks and the garage for TCD Co-Driver, a co-driver plugin for ETS2 and ATS.">
 <meta name="theme-color" content="#070a0f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5a524'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='800' font-size='12' text-anchor='middle' fill='%231a1102'%3ETCD%3C/text%3E%3C/svg%3E">
 <script>(function(){var r=document.documentElement,t=null;r.className+=' js';try{t=localStorage.getItem('tcd-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}r.setAttribute('data-theme',t)})();</script>
@@ -52,28 +52,25 @@
 <section id="checks">
   <div class="rv"><span class="kicker">Checks</span>
   <h2>Real checks, not a list to tick.</h2>
-  <p class="sub">Walk round your truck and your trailer, inspect each place, and always seal the rear before you go.</p></div>
+  <p class="sub">Walk round, look at it, inspect it.</p></div>
   <ol class="steps">
-    <li class="rv"><b>Take a job, park, press F9</b><span>A pre trip checklist starts with every job. With the handbrake on, F9 takes you out of the truck (see the <a href="walk/">walk page</a>). The HUD tells you what to do where you stand, and where the next open place is, for example "Next: Right trailer tyres, axle 2, 9 m to your left".</span></li>
-    <li class="rv" style="--d:.06s"><b>Stand at a place and press I</b><span><code>I</code> says "checked and fine", <code>O</code> says "something is wrong here". You have to be close to the place, and for the engine you have to be looking at the hood. A confirmation appears at the top of the screen with how many places are done.</span></li>
-    <li class="rv" style="--d:.12s"><b>The list follows you</b><span>The Checks page in the window turns each item to done as its places are done. A tyre item is only done when every tyre place is. A flagged place makes the whole item a defect, and defects still feed the coach and the logbook as before.</span></li>
-    <li class="rv" style="--d:.18s"><b>Last, always: close and seal the rear</b><span>Walk to the back of the trailer and press <code>I</code>. This final check is added the moment you take the job, cannot be skipped, and is never ticked by a reading from the game. It stays on the HUD until it is done.</span></li>
+    <li class="rv"><b>Take a job, park, press F9</b><span>A pre trip checklist starts with every job. Step out of the truck.</span></li>
+    <li class="rv" style="--d:.06s"><b>Look at a marker and press I</b><span>Every place on the truck and trailer has a marker: each tyre, the lights, the coupling, the doors, the seal. Look at one and press <code>I</code> if it is fine or <code>O</code> if something is wrong. For the engine, look at the hood.</span></li>
+    <li class="rv" style="--d:.12s"><b>The list keeps up</b><span>The Checks page in the window ticks each item as you finish its places. You can't tick those from the list.</span></li>
+    <li class="rv" style="--d:.18s"><b>Seal the rear, last</b><span>One final check is added the moment you take a job: close and seal the back of the trailer. It can't be skipped and it stays on screen until it is done.</span></li>
   </ol>
-  <div class="three" style="margin-top:26px">
-    <div class="card rv"><span class="ico"><svg aria-hidden="true"><use href="#i-check"/></svg></span><h3>On a truck</h3><p>Each tyre (every axle, both sides, truck and trailer), the front lights, the hood for the engine, the fuel and AdBlue caps, the fifth wheel coupling, the air hoses and cables, the landing legs, both sides of the load, the rear lights, the seal and the rear doors.</p></div>
-    <div class="card rv" style="--d:.06s"><span class="ico v"><svg aria-hidden="true"><use href="#i-bus"/></svg></span><h3>On a coach</h3><p>Each tyre, the front and rear lights, the engine bay at the back (look at it), the passenger door, the saloon (look in through the door), the fire extinguisher and first aid kit, three luggage bays, the emergency roof hatch and rear window, and the wheelchair ramp. No trailer, no coupling, no delivery papers.</p></div>
-    <div class="card rv" style="--d:.12s"><span class="ico g"><svg aria-hidden="true"><use href="#i-info"/></svg></span><h3>What is still read from the game</h3><p>Checks you do from the seat stay as they were and can be ticked in the window: licence and papers, mirrors, warning lights, engine start, seat belt, brakes and air pressure, fuel and the tachograph. The game's own readings still flag a fault at once (a warning light, worn tyres) but never tick a real check for you.</p></div>
-  </div>
+  <p class="fine" style="margin-top:18px">A coach has a list of its own: the engine at the back, the doors, the luggage bays, the exits, the ramp and the extinguisher.</p>
+
   <div id="garage"></div>
   <div class="rv" style="margin-top:34px"><span class="kicker">The garage</span>
   <h2 style="font-size:clamp(26px,3.4vw,38px)">Hand your records in.</h2>
-  <p class="sub">A real driver gives the company the card data and the printouts every so often. So do you.</p></div>
+  <p class="sub">Your printouts, trips and infringements go to your own garage.</p></div>
   <ol class="steps">
-    <li class="rv"><b>Mark your garage once (F3)</b><span>The game does not tell a plugin where your garage is, so you tell it: stand at your garage, in the truck or on foot, and press <code>F3</code>. It is saved with your other files.</span></li>
-    <li class="rv" style="--d:.06s"><b>Records pile up</b><span>Every printout you tear off and keep from the tachograph, every finished delivery or coach job, and every infringement is added to the pile of records to hand in.</span></li>
-    <li class="rv" style="--d:.12s"><b>Walk up and press I</b><span>Within about 12 metres of the marked spot, on foot, <code>I</code> hands everything in. You get a receipt as a text file next to your printouts. A handover is due 28 game days after the records started to pile up, and overdue after 35.</span></li>
+    <li class="rv"><b>Mark it once</b><span>Stand at your garage and press <code>F3</code>.</span></li>
+    <li class="rv" style="--d:.06s"><b>Records pile up</b><span>Printouts you keep, finished jobs and infringements wait to be handed in.</span></li>
+    <li class="rv" style="--d:.12s"><b>Walk up and press I</b><span>Everything is handed in and you get a receipt. A handover is due every 28 game days.</span></li>
   </ol>
-  <p class="fine" style="margin-top:22px">The places on the vehicles are worked out from the real wheels and hook of your truck and trailer and from where the game says they stand, so they follow the vehicle. The hood, the doors and the seal are estimates, because the game does not report them. These checks have been tested with simulated vehicles; they have not been played in the real game yet. <a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs/blob/main/docs/checks.md">Read the checks guide</a>.</p>
+  <p class="fine" style="margin-top:22px">The game can't tell a plugin where your garage is, so you mark it yourself. The hood, doors and seal are estimated from the wheels, so on an unusual truck a marker can sit a little off. <a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs/blob/main/docs/checks.md">Checks guide</a></p>
 </section>
 </main>
 <footer>
