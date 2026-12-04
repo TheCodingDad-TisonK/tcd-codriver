@@ -17,11 +17,11 @@
 <meta property="og:site_name" content="TCD Co-Driver">
 <meta property="og:image" content="https://thecodingdad-tisonk.github.io/tcd-codriver/assets/og-image.png?v=f2dee5c9">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#070a0f">
+<meta name="theme-color" content="#14181d">
 <link rel="canonical" href="https://thecodingdad-tisonk.github.io/tcd-codriver/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5a524'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='800' font-size='12' text-anchor='middle' fill='%231a1102'%3ETCD%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2a31b'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='800' font-size='12' text-anchor='middle' fill='%231b1204'%3ETCD%3C/text%3E%3C/svg%3E">
 <script>(function(){var r=document.documentElement,t=null;r.className+=' js';try{t=localStorage.getItem('tcd-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}r.setAttribute('data-theme',t)})();</script>
-<link rel="stylesheet" href="assets/site.css?v=acd2bf45">
+<link rel="stylesheet" href="assets/site.css?v=bca49972">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"SoftwareApplication","name":"TCD Co-Driver","applicationCategory":"Game","operatingSystem":"Windows","description":"A co-driver HUD, dashboard, driving coach and delivery logbook for Euro Truck Simulator 2 and American Truck Simulator.","url":"https://thecodingdad-tisonk.github.io/tcd-codriver/","image":"https://thecodingdad-tisonk.github.io/tcd-codriver/assets/og-image.png?v=f2dee5c9","offers":{"@type":"Offer","price":"3","priceCurrency":"USD","description":"Free for 14 days, then $3 per month."}},
@@ -35,69 +35,152 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <symbol id="i-hud" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="2.6"/><path d="M8 20.5h8M12 17v3.5"/><path d="M7 12.5l2.5-3 2.5 2 3-3.5"/></symbol>
-  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5h6.6L10 21.5l8.5-11h-6.6z"/></symbol>
-  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="5.5" r="2.2"/><path d="M6 16.3V10a3.5 3.5 0 0 1 3.5-3.5H15.8"/><path d="M8.2 18.5H15a3 3 0 0 0 3-3V7.7"/></symbol>
-  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.8 16.5a8.4 8.4 0 1 1 16.4 0"/><path d="M12 16l4.2-5.4"/><circle cx="12" cy="16" r="1.4"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.5 20.5V11M10.5 20.5V4M16.5 20.5v-6.5M2.5 20.5h19"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M8 7.5h8M8 11.5h6"/></symbol>
-  <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-3.5M16 21v-3.5"/><circle cx="8.5" cy="14.3" r=".9"/><circle cx="15.5" cy="14.3" r=".9"/></symbol>
-  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3.5" width="8" height="7.5" rx="2"/><rect x="13" y="3.5" width="8" height="4.5" rx="2"/><rect x="13" y="10" width="8" height="10.5" rx="2"/><rect x="3" y="13" width="8" height="7.5" rx="2"/></symbol>
-  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.3 0 1.8-1 1.3-1.9-.5-1 .1-2.2 1.3-2.2H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.6" cy="11" r="1"/><circle cx="10.3" cy="7.4" r="1"/><circle cx="14.8" cy="7.4" r="1"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
 </defs></svg>
-<a class="skip" href="#top">Skip to the content</a>
-<div class="progress" aria-hidden="true"></div>
-
+<a class="skip" href="#main">Skip to the content</a>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true">TCD</span>TCD Co-Driver</a>
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">TCD</span>TCD Co-Driver</a>
     <nav id="nav" aria-label="Main">
-      <a href="about/">What it is</a><a href="features/">Features</a><a href="walk/">Walk</a><a href="checks/">Checks</a><a href="workshop/">Workshop mods</a><a href="screens/">Screenshots</a><a href="how/">How it works</a><a href="pricing/">Pricing</a><a href="faq/">FAQ</a><a href="community/">Community</a><a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs">Docs</a><a href="contact.html">Contact</a>
-      <a class="btn small ghost" href="https://unhistorical-subglobular-marhta.ngrok-free.dev/login">Log in</a>
+      <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-product">Product</button>
+        <div class="dd-menu" id="dd-product"><a href="about/">What it is</a><a href="features/">Features</a><a href="checks/">Real checks</a><a href="walk/">Walk</a><a href="screens/">Screenshots</a><a href="how/">How it works</a><a href="workshop/">Workshop mods</a></div></div>
+      <a href="pricing/">Pricing</a><a href="community/">Community</a>
+      <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-help">Help</button>
+        <div class="dd-menu" id="dd-help"><a href="faq/">FAQ</a><a href="good/">Good to know</a><a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs">Documentation</a><a href="contact.html">Contact</a></div></div>
       <a class="btn small" href="https://unhistorical-subglobular-marhta.ngrok-free.dev/register">Get a free key</a>
       
     </nav>
-    <div class="bar-tools"><button class="theme-btn" type="button" aria-label="Switch to light theme" title="Switch between dark and light"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg></button><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="#i-menu"/></svg></button></div>
+    <div class="bar-tools"><button class="theme-btn" type="button" aria-label="Switch to light theme" title="Dark or light"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg></button><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="#i-menu"/></svg></button></div>
   </div>
 </header>
-
-<main id="top" class="wrap">
-<div class="hero">
-  <span class="eyebrow rv"><span class="pulse" aria-hidden="true"></span>For Euro Truck Simulator 2 and American Truck Simulator</span>
-  <h1 class="rv" style="--d:.05s">A <span class="grad">co-driver</span> for your cab.</h1>
-  <p class="lede rv" style="--d:.1s">TCD Co-Driver adds a clean HUD, a driving coach and a logbook to the game. Free for 14 days, then $3 per month.</p>
-  <div class="cta rv" style="--d:.15s">
-    <a class="btn" href="https://unhistorical-subglobular-marhta.ngrok-free.dev/register">Get my free key <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    
-    <a class="btn ghost" href="how/">See how it works</a>
+<main id="main">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>A co-driver for your cab.</h1>
+      <p class="lede">TCD Co-Driver adds a clean HUD, a driving coach and a logbook to Euro Truck Simulator 2 and American Truck Simulator. Free for 14 days, then $3 per month.</p>
+      <div class="cta">
+        <a class="btn" href="https://unhistorical-subglobular-marhta.ngrok-free.dev/register">Get a free key <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        
+        <a class="btn ghost" href="how/">How it works</a>
+      </div>
+      <p class="fine">No card for the trial. Windows only. Beta 1.3.0: the pictures are previews with sample data. Windows may warn that the plugin isn't signed yet, and the sign-in site may show an ngrok page. Both are normal. <a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs/blob/main/docs/faq.md">What to do</a></p>
+    </div>
+    <div class="printer" id="printer">
+      <div class="slot" aria-hidden="true"><i></i></div>
+      <div class="feed"><div class="ticket" role="img" aria-label="A tachograph printout that lists what the plugin does: a HUD for the job, a deadline check, a rest warning, a fuel check, a walkaround and a sealed trailer, with a trip score of 92 and no infringements.">
+        <div class="t-head">TCD CO-DRIVER<small>DAILY REPORT</small></div>
+        <hr class="rule">
+        <div class="row two"><span>DRIVER</span><b>you</b></div>
+        <div class="row two"><span>TRIAL</span><b>14 days, free</b></div>
+        <div class="row two"><span>GAMES</span><b>ETS2 and ATS</b></div>
+        <hr class="rule">
+        <div class="row"><span>06:10</span><b>DRIVE</b><span>HUD shows the job only</span></div>
+        <div class="row"><span>06:42</span><b>DRIVE</b><span>need 71 km/h: on track</span></div>
+        <div class="row"><span>08:55</span><b>BREAK</b><span>rest due in 25 min</span></div>
+        <div class="row"><span>09:30</span><b>DRIVE</b><span>fuel gets you there</span></div>
+        <div class="row"><span>11:15</span><b>WORK</b><span>walkaround, 19 of 19</span></div>
+        <div class="row"><span>11:22</span><b>WORK</b><span>rear closed and sealed</span></div>
+        <div class="row"><span>13:40</span><b>DRIVE</b><span>delivered, route saved</span></div>
+        <hr class="rule">
+        <div class="row two"><span>TRIP SCORE</span><b class="ok">92, grade A</b></div>
+        <div class="row two"><span>INFRINGEMENTS</span><b class="ok">0</b></div>
+        <hr class="rule">
+        <div class="t-foot">Then $3 per month.<br><span class="stamp">SEALED</span></div>
+      </div></div>
+    </div>
   </div>
-  <p class="fine rv" style="--d:.2s">No card needed. Windows only. Installs in about two minutes.</p>
-  <p class="fine rv" style="--d:.22s">Two one-time warnings are normal: Windows may say "Windows protected your PC" because the plugin isn't signed yet, and the sign-in site may show an ngrok page. <a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs/blob/main/docs/faq.md">What to do</a></p>
+</div>
 
-  <div class="stage rv" style="--d:.25s" id="stage">
-    <figure class="device"><img src="assets/hud.png?v=4a6f3b10" width="1500" height="800" alt="Preview of the heads-up display over a road, with sample data: the destination, the distance to go and a deadline chip, a ring with the cargo condition, the fuel left, a trip assistant line saying what average speed is needed to arrive on time, and pop-up cards for a fine, a toll and cargo damage."></figure>
-    <figure class="float-win" aria-hidden="true"><img src="assets/home.png?v=f168bc11" width="1180" height="820" alt="" loading="lazy"></figure>
-    <span class="tag-f v a" aria-hidden="true"><svg><use href="#i-bolt"/></svg>Trip assistant</span>
-    <span class="tag-f badge b" aria-hidden="true"><svg><use href="#i-route"/></svg>Route map</span>
-    <span class="tag-f h c" aria-hidden="true"><svg><use href="#i-gauge"/></svg>Driving coach</span>
+<div class="band alt">
+  <div class="wrap">
+    <div class="head"><h2>See it in the cab</h2><p>Pick a moment. These are previews with sample data.</p></div>
+    <div class="moments" id="moments">
+      <div class="tabs" role="tablist" aria-label="Moments">
+        <button class="tab" role="tab" type="button" aria-selected="true" data-i="0">On the road<small>Where you are going, the deadline, your cargo and your fuel. Speed only shows when you are over the limit. <a href="features/">Features</a></small></button>
+        <button class="tab" role="tab" type="button" aria-selected="false" data-i="1">At the tachograph<small>Slide in your driver card. It follows the EU driving time rules and warns you before a limit. <a href="features/">Features</a></small></button>
+        <button class="tab" role="tab" type="button" aria-selected="false" data-i="2">After the drive<small>Every job is saved with its route map, its score and the money. Filter it, compare trips, export it. <a href="features/">Features</a></small></button>
+        <button class="tab" role="tab" type="button" aria-selected="false" data-i="3">The coach<small>A score for every trip, and a list of exactly what cost you points. <a href="features/">Features</a></small></button>
+        <button class="tab" role="tab" type="button" aria-selected="false" data-i="4">On foot<small>Step out, walk round the truck and inspect it for real. The back of the trailer always has to be sealed. <a href="checks/">Real checks</a></small></button>
+        <button class="tab" role="tab" type="button" aria-selected="false" data-i="5">Your week<small>Your level, your week against your goal, and three weekly challenges. <a href="features/">Features</a></small></button>
+      </div>
+      <div class="stage" role="tabpanel">
+        <img class="on" src="assets/hud.png?v=4a6f3b10" width="1500" height="800" alt="The HUD on a delivery: destination, deadline, cargo, fuel and a trip assistant line.">
+        <img src="assets/tacho-main.png?v=0fbecc90" width="1180" height="664" alt="The tachograph with its display, keys and printer slot." loading="lazy">
+        <img src="assets/logbook.png?v=0828f4de" width="1180" height="820" alt="The logbook with a route map and charts for one delivery." loading="lazy">
+        <img src="assets/coach.png?v=686c602f" width="1180" height="820" alt="The Coach page with the trip score and tips." loading="lazy">
+        <img src="assets/walk.png?v=a470190d" width="1180" height="820" alt="The Walk page in the window." loading="lazy">
+        <img src="assets/home.png?v=f168bc11" width="1180" height="820" alt="The Home page with your level, your week and your challenges." loading="lazy">
+      </div>
+    </div>
   </div>
-  <p class="cap">The HUD on a delivery (preview with sample data)</p>
+</div>
 
-  <div class="stats rv" role="list">
-    <div class="stat" role="listitem"><b data-count="14">14</b><span>days free</span></div>
-    <div class="stat" role="listitem"><b data-count="2">2</b><span>games supported</span></div>
-    <div class="stat" role="listitem"><b data-count="20">20</b><span>badges to earn</span></div>
-    <div class="stat" role="listitem"><b data-count="6">6</b><span>colour themes</span></div>
+<div class="band">
+  <div class="wrap">
+    <div class="head"><h2>Two minutes to a working plugin</h2></div>
+    <div class="start">
+      <div><h3>Make an account</h3><p>Free, no card. Confirm your email and your key is waiting.</p></div>
+      <div><h3>Run the installer</h3><p>Extract the zip and run Install.bat. It asks before it copies anything.</p></div>
+      <div><h3>Press Delete in the game</h3><p>Paste your key on the License tab. Your trial starts then.</p></div>
+    </div>
   </div>
+</div>
 
-  <div class="notice rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><div><b>Beta 1.3.0.</b> The pictures are previews with sample data. New in 1.3: real walkaround checks, a garage for your tachograph records, and a HUD that stays out of the way when you have no job.</div></div>
+<div class="band alt">
+  <div class="wrap">
+    <div class="pricing-grid">
+      <div class="receipt">
+        <h3>TCD CO-DRIVER</h3><div class="sub">RECEIPT</div><hr>
+        <div class="r"><span>Trial, 14 days</span><span>free</span></div>
+        <div class="r"><span>After the trial</span><span>$3 per month</span></div>
+        <hr>
+        <div class="r total"><span>Card needed</span><span>no</span></div>
+        <p>Nothing renews by itself. Each payment adds 30 days.</p>
+      </div>
+      <div class="right">
+        <h2 style="font-size:clamp(30px,3.8vw,44px);margin:0 0 16px">Try everything first</h2>
+        <p>The trial days start when you first use your key, not when you sign up. We email you before it ends.</p>
+        <p>After that it is $3 per month, paid by PayPal, one computer per key. If you stop, your account and settings stay.</p>
+        <div class="cta" style="margin-top:22px">
+          <a class="btn" href="https://unhistorical-subglobular-marhta.ngrok-free.dev/register">Start the trial</a>
+          
+          <a class="btn ghost" href="pricing/">The details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band">
+  <div class="wrap">
+    <div class="head"><h2>Everything else</h2></div>
+    <div class="topics">
+      <a href="features/"><b>Features</b>The HUD, coach, logbook, tachograph and more.</a>
+      <a href="checks/"><b>Real checks</b>Inspect the truck for real, seal the rear, hand in your records.</a>
+      <a href="walk/"><b>Walk</b>Press F9 and step out of the truck.</a>
+      <a href="screens/"><b>Screenshots</b>A look inside, with sample data.</a>
+      <a href="about/"><b>What it is</b>A plugin for the game, not another app.</a>
+      <a href="workshop/"><b>Workshop mods</b>Small standalone mods for ETS2.</a>
+      <a href="good/"><b>Good to know</b>The honest bits.</a>
+      <a href="faq/"><b>FAQ</b>Questions people ask.</a>
+    </div>
+  </div>
+</div>
+
+<div class="closing">
+  <div class="wrap">
+    <h2>Ready when you are.</h2>
+    <p>Make an account, get your key and install in about two minutes. No card.</p>
+    <div class="cta">
+      <a class="btn" href="https://unhistorical-subglobular-marhta.ngrok-free.dev/register">Get a free key</a>
+      
+      <a class="btn ghost" href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs/blob/main/docs/installation.md">Installation guide</a>
+    </div>
+  </div>
 </div>
 
 
@@ -119,187 +202,116 @@
 
 
 
-
-<section id="explore">
-  <div class="rv"><span class="kicker">Explore</span>
-  <h2>Explore</h2>
-  <p class="sub">Pick a topic.</p></div>
-  <div class="bento"><div class="card s3 rv" style="--d:.0s"><span class="ico"><svg aria-hidden="true"><use href="#i-info"/></svg></span><h3><a href="about/">What it is</a></h3><p>A plugin for the game, not another app.</p></div><div class="card s3 rv" style="--d:.3s"><span class="ico"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span><h3><a href="features/">Features</a></h3><p>The HUD, coach, logbook, tachograph and more.</p></div><div class="card s3 rv" style="--d:.6s"><span class="ico"><svg aria-hidden="true"><use href="#i-user"/></svg></span><h3><a href="walk/">Walk around your truck</a></h3><p>Press F9 and step out of the truck.</p></div><div class="card s3 rv" style="--d:.9s"><span class="ico"><svg aria-hidden="true"><use href="#i-check"/></svg></span><h3><a href="checks/">Real checks and the garage</a></h3><p>Inspect the truck for real, seal the rear, hand in your records.</p></div><div class="card s3 rv" style="--d:.12s"><span class="ico"><svg aria-hidden="true"><use href="#i-dash"/></svg></span><h3><a href="workshop/">Workshop mods</a></h3><p>Small standalone mods for ETS2.</p></div><div class="card s3 rv" style="--d:.15s"><span class="ico"><svg aria-hidden="true"><use href="#i-route"/></svg></span><h3><a href="screens/">Screenshots</a></h3><p>A look inside, with sample data.</p></div><div class="card s3 rv" style="--d:.18s"><span class="ico"><svg aria-hidden="true"><use href="#i-hud"/></svg></span><h3><a href="how/">How it works</a></h3><p>The plugin, your key and the keys.</p></div><div class="card s3 rv" style="--d:.21s"><span class="ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><h3><a href="pricing/">Pricing</a></h3><p>Free to try, then $3 a month.</p></div><div class="card s3 rv" style="--d:.24s"><span class="ico"><svg aria-hidden="true"><use href="#i-check"/></svg></span><h3><a href="good/">Good to know</a></h3><p>The honest bits.</p></div><div class="card s3 rv" style="--d:.27s"><span class="ico"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h3><a href="faq/">FAQ</a></h3><p>Questions people ask.</p></div></div>
-</section>
-
-<div class="final rv">
-  <h2>Ready to try it?</h2>
-  <p class="sub">Make an account, get a 14-day key and install in about two minutes. No card needed.</p>
-  <a class="btn" href="https://unhistorical-subglobular-marhta.ngrok-free.dev/register">Get my free key <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-  
-  <p class="fine" style="margin-top:18px">New here? <a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs/blob/main/docs/installation.md">Start with the installation guide</a>.</p>
-</div>
 </main>
-
 <footer>
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="#top" style="margin-bottom:14px"><span class="mark" aria-hidden="true">TCD</span>TCD Co-Driver</a>
-        <p><span class="status"><span class="dot" aria-hidden="true"></span>Beta version 1.3.0</span></p>
-        <p>Built on tcd-core and other open-source components (MIT and BSD licenses).</p>
+        <a class="brand" href="index.html" style="margin-bottom:14px"><span class="mark" aria-hidden="true">TCD</span>TCD Co-Driver</a>
+        <p><span class="status"><span class="dot" aria-hidden="true"></span>Beta 1.3.0</span></p>
+        <p>Built on tcd-core and other open-source parts (MIT and BSD licenses).</p>
       </div>
       <div>
-        <b>On this site</b>
-        <a href="about/">What it is</a><a href="features/">Features</a><a href="walk/">Walk</a><a href="checks/">Checks</a><a href="workshop/">Workshop mods</a><a href="screens/">Screenshots</a><a href="how/">How it works</a><a href="pricing/">Pricing</a><a href="faq/">FAQ</a><a href="community/">Community</a>
+        <b>The site</b>
+        <a href="about/">What it is</a><a href="features/">Features</a><a href="walk/">Walk</a><a href="checks/">Checks</a><a href="screens/">Screenshots</a><a href="how/">How it works</a><a href="pricing/">Pricing</a><a href="workshop/">Workshop mods</a><a href="good/">Good to know</a><a href="faq/">FAQ</a><a href="community/">Community</a>
       </div>
       <div>
-        <b>Legal and help</b>
-        <a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="legal-notice.html">Legal notice</a><a href="contact.html">Contact</a><a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs">Documentation</a><a href="https://github.com/TheCodingDad-TisonK/tcd-codriver/issues">Report a problem</a>
-        
+        <b>Help and legal</b>
+        <a href="contact.html">Contact</a><a href="https://github.com/TheCodingDad-TisonK/tcd-codriver-docs">Documentation</a><a href="https://github.com/TheCodingDad-TisonK/tcd-codriver/issues">Report a problem</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="legal-notice.html">Legal notice</a>
       </div>
     </div>
-    <div class="legal-line"><span>Not affiliated with SCS Software. Euro Truck Simulator 2 and American Truck Simulator are trademarks of SCS Software.</span></div>
+    <div class="legal-line">Not affiliated with SCS Software. Euro Truck Simulator 2 and American Truck Simulator are trademarks of SCS Software.</div>
   </div>
 </footer>
-
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot"><button type="button" aria-label="Close">&times;</button><img alt=""><p></p></div>
 <script>
 (function () {
-  var d = document, reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hdr = d.querySelector('header.site'), bar = d.querySelector('.progress');
-
-  // header turns to glass after the first scroll; a thin line shows how far down the page you are
-  function onScroll() {
-    var y = window.pageYOffset || 0, h = d.documentElement.scrollHeight - window.innerHeight;
-    if (hdr) hdr.classList.toggle('scrolled', y > 8);
-    if (bar && h > 0) bar.style.transform = 'scaleX(' + Math.min(1, y / h) + ')';
-  }
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  // mobile menu
+  var d = document, root = d.documentElement;
   var btn = d.querySelector('.menu-btn'), nav = d.getElementById('nav');
   if (btn && nav) {
     btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
     nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } });
   }
-
-  // things fade up as they come into view
-  var rv = [].slice.call(d.querySelectorAll('.rv'));
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
-    rv.forEach(function (el) { io.observe(el); });
-  } else { rv.forEach(function (el) { el.classList.add('in'); }); }
-
-  // a light that follows the pointer across cards
-  [].slice.call(d.querySelectorAll('.card, .fx, .device')).forEach(function (el) {
-    el.addEventListener('pointermove', function (e) {
-      var r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-
-  // the picture in the hero leans towards the pointer
-  var stage = d.getElementById('stage');
-  if (stage && !reduce && window.matchMedia('(hover: hover)').matches) {
-    var dev = stage.querySelector('.device');
-    stage.addEventListener('pointermove', function (e) {
-      var r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      dev.style.setProperty('--ry', (x * 3).toFixed(2) + 'deg');
-      dev.style.setProperty('--rx', (-y * 2.4).toFixed(2) + 'deg');
-    });
-    stage.addEventListener('pointerleave', function () { dev.style.setProperty('--ry', '0deg'); dev.style.setProperty('--rx', '0deg'); });
-  }
-
-  // the numbers in the strip count up once
-  var counters = [].slice.call(d.querySelectorAll('[data-count]'));
-  function runCount(el) {
-    var to = parseInt(el.getAttribute('data-count'), 10);
-    if (isNaN(to) || reduce) return;
-    var t0 = null;
-    function step(t) {
-      if (t0 === null) t0 = t;
-      var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = String(Math.round(to * e));
-      if (k < 1) window.requestAnimationFrame(step);
-    }
-    el.textContent = '0';
-    window.requestAnimationFrame(step);
-  }
-  if ('IntersectionObserver' in window) {
-    var co = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { runCount(e.target); co.unobserve(e.target); } });
-    }, { threshold: 0.6 });
-    counters.forEach(function (el) { co.observe(el); });
-  }
-
-  // the screenshots become one large picture with a list beside it (without scripting they stay a plain grid)
-  var gal = d.getElementById('gallery');
-  if (gal) {
-    var figs = [].slice.call(gal.querySelectorAll('figure'));
-    var viewer = d.createElement('div'), tabs = d.createElement('div'), stageEl = d.createElement('div');
-    viewer.className = 'viewer'; tabs.className = 'vtabs'; stageEl.className = 'vstage';
-    tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Screenshots');
-    var buttons = [];
-    function show(i) {
-      figs.forEach(function (f, k) { f.classList.toggle('on', k === i); });
-      buttons.forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
-    }
-    figs.forEach(function (f, i) {
-      f.classList.add('vshot');
-      var cap = f.querySelector('figcaption'), full = f.querySelector('a');
-      var label = f.getAttribute('data-label') || (cap ? cap.textContent.split(':')[0] : 'Picture ' + (i + 1));
-      var b = d.createElement('button');
-      b.type = 'button'; b.className = 'vtab'; b.setAttribute('role', 'tab');
-      b.innerHTML = '<i></i><span></span>'; b.lastChild.textContent = label;
-      b.addEventListener('click', function () { show(i); });
-      b.addEventListener('keydown', function (e) {
-        var n = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? i - 1 : -1;
-        if (n >= 0 && n < figs.length) { e.preventDefault(); show(n); buttons[n].focus(); }
-      });
-      tabs.appendChild(b); buttons.push(b);
-      var img = f.querySelector('img'); if (img) img.loading = 'eager';
-      if (cap && full) { var open = d.createElement('a'); open.href = full.href; open.target = '_blank'; open.rel = 'noopener'; open.textContent = 'Open full size'; cap.appendChild(open); }
-      stageEl.appendChild(f);
-    });
-    gal.className = ''; gal.appendChild(viewer); viewer.appendChild(tabs); viewer.appendChild(stageEl);
-    show(0);
-  }
-
-
-  // dark or light: the choice is remembered in this browser; without one the page follows the system setting
-  var tbtn = d.querySelector('.theme-btn'), meta = d.querySelector('meta[name="theme-color"]'), root = d.documentElement, saved = false;
+  // dark or light: remembered in this browser; without a choice the page follows the system
+  var tbtn = d.querySelector('.theme-btn'), meta = d.querySelector('meta[name="theme-color"]'), saved = false;
   try { saved = !!localStorage.getItem('tcd-theme'); } catch (e) { saved = false; }
   function paintTheme(t) {
     root.setAttribute('data-theme', t);
-    if (meta) meta.setAttribute('content', t === 'light' ? '#f5f6f9' : '#070a0f');
+    if (meta) meta.setAttribute('content', t === 'light' ? '#e3e6e9' : '#14181d');
     if (tbtn) tbtn.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
   }
   paintTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
-  if (tbtn) {
-    tbtn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      root.classList.add('theming'); tbtn.classList.remove('spin'); void tbtn.offsetWidth; tbtn.classList.add('spin');
-      paintTheme(next);
-      try { localStorage.setItem('tcd-theme', next); saved = true; } catch (e) { saved = false; }
-      window.setTimeout(function () { root.classList.remove('theming'); }, 450);
-    });
-  }
+  if (tbtn) tbtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    paintTheme(next);
+    try { localStorage.setItem('tcd-theme', next); saved = true; } catch (e) { saved = false; }
+  });
   if (window.matchMedia) {
     var mq = window.matchMedia('(prefers-color-scheme: light)');
     var follow = function (e) { if (!saved) paintTheme(e.matches ? 'light' : 'dark'); };
     if (mq.addEventListener) mq.addEventListener('change', follow); else if (mq.addListener) mq.addListener(follow);
   }
-
-  // the link of the section you are in is lit
-  var links = [].slice.call(d.querySelectorAll('nav a[href^="#"]'));
-  if ('IntersectionObserver' in window && links.length) {
-    var so = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
-      });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    ['about', 'features', 'screens', 'how', 'pricing', 'faq'].forEach(function (id) { var s = d.getElementById(id); if (s) so.observe(s); });
+  // the page you are on is marked in the menu
+  var here = location.pathname.replace(/index\.html$/, '');
+  [].forEach.call(d.querySelectorAll('nav a'), function (a) {
+    try {
+      var p = new URL(a.href, location.href).pathname.replace(/index\.html$/, '');
+      if (p === here && p !== '/') { a.classList.add('on'); var dd = a.closest('.dd'); if (dd) dd.querySelector('.dd-btn').classList.add('on'); }
+    } catch (e) {}
+  });
+  // the Product and Help menus: open on click, close on a click elsewhere or Escape (without scripts they open on hover and focus)
+  var menus = [].slice.call(d.querySelectorAll('.dd'));
+  function closeMenus(except) {
+    menus.forEach(function (m) { if (m !== except) { m.classList.remove('open'); m.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); } });
   }
+  menus.forEach(function (m) {
+    var b = m.querySelector('.dd-btn');
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var o = !m.classList.contains('open');
+      closeMenus(m); m.classList.toggle('open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false');
+    });
+    m.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenus(); b.focus(); } });
+  });
+  d.addEventListener('click', function () { closeMenus(); });
+  // screenshots open large
+  var lb = d.getElementById('lightbox');
+  if (lb) {
+    var lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p'), lastFocus = null;
+    var closeLb = function () { lb.classList.remove('open'); if (lastFocus) lastFocus.focus(); };
+    [].forEach.call(d.querySelectorAll('a.zoom'), function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault(); lastFocus = a;
+        lbImg.src = a.getAttribute('href'); lbImg.alt = (a.querySelector('img') || {}).alt || '';
+        var fc = a.parentNode.querySelector('figcaption'); lbCap.textContent = fc ? fc.textContent : '';
+        lb.classList.add('open'); lb.querySelector('button').focus();
+      });
+    });
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target.tagName === 'BUTTON') closeLb(); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+  }
+})();
+</script>
+<script>
+(function () {
+  var d = document;
+  var pr = d.getElementById('printer');
+  if (pr) window.setTimeout(function () { pr.classList.add('go'); }, 250);
+  var tabs = [].slice.call(d.querySelectorAll('.tab')), imgs = [].slice.call(d.querySelectorAll('.stage img'));
+  function pick(i) {
+    tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+    imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); if (k === i && im.getAttribute('loading') === 'lazy') im.setAttribute('loading', 'eager'); });
+  }
+  tabs.forEach(function (t, i) {
+    t.tabIndex = i === 0 ? 0 : -1;
+    t.addEventListener('click', function () { pick(i); });
+    t.addEventListener('keydown', function (e) {
+      var n = -1;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      if (n >= 0) { e.preventDefault(); pick(n); tabs[n].focus(); }
+    });
+  });
 })();
 </script>
 <!-- TCD support chat widget. Injected into every public page by build.js. -->
