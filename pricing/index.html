@@ -196,7 +196,10 @@
 #tcd-chat .htitle span{font-size:11.5px;color:#9aa7ba}
 #tcd-chat .hdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;margin-right:5px}
 #tcd-chat .close{background:none;border:0;color:#9aa7ba;font-size:18px;line-height:1;cursor:pointer;flex:none}
-#tcd-chat .body{flex:1;min-height:110px;padding:12px;overflow:auto;background:#0b1018}
+#tcd-chat .body{flex:1;min-height:90px;padding:12px;overflow:auto;background:#0b1018;scrollbar-width:thin;scrollbar-color:#39465e transparent}
+#tcd-chat .body::-webkit-scrollbar{width:6px}
+#tcd-chat .body::-webkit-scrollbar-thumb{background:#39465e;border-radius:3px}
+#tcd-chat .frow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #tcd-chat .composer{flex:none;padding:10px 12px 12px;border-top:1px solid #263247;background:#0b1018}
 #tcd-chat .composer textarea{height:64px}
 #tcd-chat .field{display:block;margin:0 0 9px}
@@ -269,18 +272,17 @@
 
   function intro(){
     var topics = ["I need help / found a bug","Where do I download / update?","License or key problem","Can I try it first?"];
-    body.innerHTML = '<div class="msg admin">Hi there. Welcome to TCD Co-Driver support.</div>'+
-      '<div class="msg admin">What can we help you with today?</div>'+
-      '<div class="quick">' + topics.map(function(t){ return '<button type="button" data-topic="' + t.replace(/"/g,"&quot;") + '">' + t + '</button>'; }).join("") + '</div>';
-    composerBox.innerHTML = '<form class="intro">'+
-      '<label class="field"><span>Your name</span><input name="name" maxlength="60" required></label>'+
-      '<label class="field"><span>Email (optional, for a reply by mail)</span><input name="email" type="email" maxlength="120"></label>'+
+    body.innerHTML = '<div class="msg admin">Hi there. Welcome to TCD Co-Driver support. What can we help you with today?</div>';
+    composerBox.innerHTML = '<div class="quick">' + topics.map(function(t){ return '<button type="button" data-topic="' + t.replace(/"/g,"&quot;") + '">' + t + '</button>'; }).join("") + '</div>'+
+      '<form class="intro">'+
+      '<div class="frow"><label class="field"><span>Your name</span><input name="name" maxlength="60" required></label>'+
+      '<label class="field"><span>Email (optional)</span><input name="email" type="email" maxlength="120"></label></div>'+
       '<label class="field"><span>How can we help?</span><textarea name="message" maxlength="2000" required></textarea></label>'+
       '<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>'+
       '<button class="btn" type="submit">Start chat</button></form>'+
       '<a class="discord-join" href="https://discord.gg/8FcgxwJ3dM" target="_blank" rel="noopener">Join our Discord</a>';
     setStatus("");
-    body.querySelectorAll(".quick button").forEach(function(b){
+    composerBox.querySelectorAll(".quick button").forEach(function(b){
       b.addEventListener("click", function(){
         var ta = composerBox.querySelector("textarea[name=message]");
         var t = b.getAttribute("data-topic") || "";
