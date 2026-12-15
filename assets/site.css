@@ -37,9 +37,9 @@ h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.012em;line-
 /* ---------------------------------------------------------------- header */
 header.site{position:sticky;top:0;z-index:60;background:var(--header-bg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:14px;justify-content:space-between;padding-top:12px;padding-bottom:12px}
-.brand{display:flex;align-items:center;gap:11px;white-space:nowrap;flex:none;font:600 20px/1 var(--display);color:var(--text);text-decoration:none;letter-spacing:.01em}
+.brand{display:flex;align-items:center;gap:12px;white-space:nowrap;flex:none;font:700 20px/1 var(--display);color:var(--text);text-decoration:none}
 .brand:hover{color:var(--text)}
-.mark{display:grid;place-items:center;width:38px;height:28px;border-radius:5px;background:var(--accent);color:var(--accent-ink);font:700 13px/1 var(--display);letter-spacing:.06em}
+.mark{display:grid;place-items:center;min-width:46px;height:34px;padding:0 9px;border-radius:7px;background:var(--accent);color:var(--accent-ink);font:800 15px/1 var(--display);letter-spacing:.05em}
 nav{display:flex;flex-wrap:nowrap;gap:2px;align-items:center;font-size:15px;white-space:nowrap}
 html:not(.js) nav{flex-wrap:wrap}
 nav a{color:var(--muted);text-decoration:none;padding:7px 11px;border-radius:7px}
