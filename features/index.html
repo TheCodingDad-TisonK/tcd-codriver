@@ -167,18 +167,22 @@
 #tcd-chat *{box-sizing:border-box}
 #tcd-chat .launch{width:54px;height:54px;border:0;border-radius:50%;background:#f5a524;color:#1a1102;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.32)}
 #tcd-chat .badge{position:absolute;right:-2px;top:-2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#f43f5e;color:#fff;font-size:11px;line-height:18px;text-align:center;display:none}
-#tcd-chat .panel{position:absolute;right:0;bottom:66px;width:340px;max-width:calc(100vw - 36px);padding:0;background:#0b1018;border:1px solid #263247;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5);display:none}
-#tcd-chat.open .panel{display:block}
-#tcd-chat .head{padding:6px 12px;min-height:30px;background:#101825;border-bottom:1px solid #263247;display:flex;align-items:center;justify-content:space-between}
-#tcd-chat .head b{color:#f5a524;line-height:1.2}
-#tcd-chat .close{background:none;border:0;color:#9aa7ba;font-size:18px;line-height:1;cursor:pointer}
-#tcd-chat .body{padding:12px;height:230px;overflow:auto;background:#0b1018}
-#tcd-chat .composer{padding:8px 12px 10px;border-top:1px solid #263247;background:#0b1018}
+#tcd-chat .panel{position:absolute;right:0;bottom:66px;width:340px;max-width:calc(100vw - 36px);height:min(560px,calc(100vh - 110px));padding:0;background:#0b1018;border:1px solid #263247;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5);display:none;flex-direction:column}
+#tcd-chat.open .panel{display:flex}
+#tcd-chat .head{flex:none;padding:10px 12px;background:#101825;border-bottom:1px solid #263247;display:flex;align-items:center;gap:10px}
+#tcd-chat .hmark{display:grid;place-items:center;min-width:36px;height:27px;padding:0 6px;border-radius:6px;background:#f5a524;color:#1a1102;font:800 11px/1 Arial,Helvetica,sans-serif;letter-spacing:.05em}
+#tcd-chat .htitle{flex:1;min-width:0;line-height:1.25}
+#tcd-chat .htitle b{display:block;color:#f5a524;font-size:14px}
+#tcd-chat .htitle span{font-size:11.5px;color:#9aa7ba}
+#tcd-chat .hdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;margin-right:5px}
+#tcd-chat .close{background:none;border:0;color:#9aa7ba;font-size:18px;line-height:1;cursor:pointer;flex:none}
+#tcd-chat .body{flex:1;min-height:110px;padding:12px;overflow:auto;background:#0b1018}
+#tcd-chat .composer{flex:none;padding:10px 12px 12px;border-top:1px solid #263247;background:#0b1018}
 #tcd-chat .composer textarea{height:64px}
 #tcd-chat .field{display:block;margin:0 0 9px}
 #tcd-chat .field span{display:block;color:#9aa7ba;font-size:12px;margin-bottom:4px}
-#tcd-chat input,#tcd-chat textarea{width:100%;background:#070b12;border:1px solid #263247;border-radius:8px;color:#e8edf5;padding:9px;font:inherit}
-#tcd-chat textarea{height:74px;resize:vertical}
+#tcd-chat input,#tcd-chat textarea{width:100%;background:#070b12;border:1px solid #263247;border-radius:8px;color:#e8edf5;padding:8px 10px;font:13.5px/1.45 Arial,Helvetica,sans-serif}
+#tcd-chat textarea{height:58px;resize:vertical}
 #tcd-chat .btn{width:100%;background:#f5a524;color:#1a1102;border:0;border-radius:8px;padding:10px;font-weight:700;cursor:pointer}
 #tcd-chat .msg{margin:8px 0;padding:8px 10px;border-radius:9px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere}
 #tcd-chat .msg.visitor{background:#162232;margin-left:auto}
@@ -186,13 +190,19 @@
 #tcd-chat .meta{color:#9aa7ba;font-size:11px;margin-top:6px}
 #tcd-chat .status{color:#9aa7ba;font-size:12px;padding:0 12px 10px}
 #tcd-chat .empty{color:#9aa7ba;font-size:13px;text-align:center;padding:18px 6px}
+#tcd-chat .quick{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin:10px 0 2px}
+#tcd-chat .quick button{border:1px solid #f5a524;color:#f5a524;background:transparent;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+#tcd-chat .quick button:hover{background:#f5a524;color:#1a1102}
+#tcd-chat .discord-join{display:block;margin-top:10px;background:#5865F2;color:#fff;text-align:center;border-radius:9px;padding:11px;font-weight:700;text-decoration:none;font-size:14px}
+#tcd-chat .discord-join:hover{background:#4752c4}
+#tcd-chat .status{flex:none}
 @media(max-width:520px){#tcd-chat .panel{width:calc(100vw - 36px)}}
 </style>
 <div id="tcd-chat">
-  <button class="launch" type="button" aria-label="Open support chat" aria-expanded="false">?</button>
+  <button class="launch" type="button" aria-label="Open support chat" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg></button>
   <span class="badge" aria-hidden="true"></span>
   <section class="panel" aria-label="Support chat">
-    <div class="head"><b>Support chat</b><button class="close" type="button" aria-label="Close">&times;</button></div>
+    <div class="head"><span class="hmark" aria-hidden="true">TCD</span><div class="htitle"><b>Support chat</b><span><i class="hdot" aria-hidden="true"></i>We usually reply within a day</span></div><button class="close" type="button" aria-label="Close">&times;</button></div>
     <div class="body"></div>
     <div class="status"></div>
     <div class="composer"></div>
@@ -238,15 +248,27 @@
   }
 
   function intro(){
-    composerBox.innerHTML = "";
-    body.innerHTML = '<form class="intro">'+
+    var topics = ["I need help / found a bug","Where do I download / update?","License or key problem","Can I try it first?"];
+    body.innerHTML = '<div class="msg admin">Hi there. Welcome to TCD Co-Driver support.</div>'+
+      '<div class="msg admin">What can we help you with today?</div>'+
+      '<div class="quick">' + topics.map(function(t){ return '<button type="button" data-topic="' + t.replace(/"/g,"&quot;") + '">' + t + '</button>'; }).join("") + '</div>';
+    composerBox.innerHTML = '<form class="intro">'+
       '<label class="field"><span>Your name</span><input name="name" maxlength="60" required></label>'+
       '<label class="field"><span>Email (optional, for a reply by mail)</span><input name="email" type="email" maxlength="120"></label>'+
       '<label class="field"><span>How can we help?</span><textarea name="message" maxlength="2000" required></textarea></label>'+
       '<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>'+
-      '<button class="btn" type="submit">Start chat</button></form>';
-    setStatus("We usually reply within a day.");
-    body.querySelector("form").addEventListener("submit", function(e){
+      '<button class="btn" type="submit">Start chat</button></form>'+
+      '<a class="discord-join" href="https://discord.gg/8FcgxwJ3dM" target="_blank" rel="noopener">Join our Discord</a>';
+    setStatus("");
+    body.querySelectorAll(".quick button").forEach(function(b){
+      b.addEventListener("click", function(){
+        var ta = composerBox.querySelector("textarea[name=message]");
+        var t = b.getAttribute("data-topic") || "";
+        ta.value = /\\?$/.test(t) ? t + " " : t + ": ";
+        ta.focus();
+      });
+    });
+    composerBox.querySelector("form").addEventListener("submit", function(e){
       e.preventDefault();
       var f=e.target, btn=f.querySelector("button");
       btn.disabled=true; setStatus("Starting…");
