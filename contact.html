@@ -149,8 +149,8 @@
 #tcd-chat *{box-sizing:border-box}
 #tcd-chat .launch{width:54px;height:54px;border:0;border-radius:50%;background:#f5a524;color:#1a1102;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.32)}
 #tcd-chat .badge{position:absolute;right:-2px;top:-2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#f43f5e;color:#fff;font-size:11px;line-height:18px;text-align:center;display:none}
-#tcd-chat .panel{position:absolute;right:0;bottom:66px;width:340px;max-width:calc(100vw - 36px);height:min(560px,calc(100vh - 110px));padding:0;background:#0b1018;border:1px solid #263247;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5);display:none;flex-direction:column}
-#tcd-chat.open .panel{display:flex}
+#tcd-chat .panel{position:absolute;right:0;bottom:66px;width:340px;max-width:calc(100vw - 36px);height:auto;max-height:min(640px,calc(100vh - 110px));padding:0;background:#0b1018;border:1px solid #263247;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:scale(.96) translateY(10px);transform-origin:bottom right;transition:height .35s ease,opacity .22s ease,transform .22s ease,visibility .22s}
+#tcd-chat.open .panel{opacity:1;visibility:visible;transform:none}
 #tcd-chat .head{flex:none;padding:10px 12px;background:#101825;border-bottom:1px solid #263247;display:flex;align-items:center;gap:10px}
 #tcd-chat .hmark{display:grid;place-items:center;min-width:36px;height:27px;padding:0 6px;border-radius:6px;background:#f5a524;color:#1a1102;font:800 11px/1 Arial,Helvetica,sans-serif;letter-spacing:.05em}
 #tcd-chat .htitle{flex:1;min-width:0;line-height:1.25}
@@ -158,16 +158,17 @@
 #tcd-chat .htitle span{font-size:11.5px;color:#9aa7ba}
 #tcd-chat .hdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;margin-right:5px}
 #tcd-chat .close{background:none;border:0;color:#9aa7ba;font-size:18px;line-height:1;cursor:pointer;flex:none}
-#tcd-chat .body{flex:1;min-height:90px;padding:12px;overflow:auto;background:#0b1018;scrollbar-width:thin;scrollbar-color:#39465e transparent}
+#tcd-chat .body{flex:1 1 auto;min-height:0;padding:12px;overflow:auto;background:#0b1018;scrollbar-width:thin;scrollbar-color:#39465e transparent}
 #tcd-chat .body::-webkit-scrollbar{width:6px}
 #tcd-chat .body::-webkit-scrollbar-thumb{background:#39465e;border-radius:3px}
-#tcd-chat .frow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#tcd-chat .frow{display:block}
 #tcd-chat .composer{flex:none;padding:10px 12px 12px;border-top:1px solid #263247;background:#0b1018}
 #tcd-chat .composer textarea{height:64px}
-#tcd-chat .field{display:block;margin:0 0 9px}
+#tcd-chat .field{display:block;margin:0 0 11px}
 #tcd-chat .field span{display:block;color:#9aa7ba;font-size:12px;margin-bottom:4px}
-#tcd-chat input,#tcd-chat textarea{width:100%;background:#070b12;border:1px solid #263247;border-radius:8px;color:#e8edf5;padding:8px 10px;font:13.5px/1.45 Arial,Helvetica,sans-serif}
-#tcd-chat textarea{height:58px;resize:vertical}
+#tcd-chat input,#tcd-chat textarea{width:100%;background:#070b12;border:1px solid #263247;border-radius:9px;color:#e8edf5;padding:10px 12px;font:14px/1.45 Arial,Helvetica,sans-serif}
+#tcd-chat input:focus,#tcd-chat textarea:focus{outline:none;border-color:#f5a524}
+#tcd-chat textarea{height:62px;resize:none}
 #tcd-chat .btn{width:100%;background:#f5a524;color:#1a1102;border:0;border-radius:8px;padding:10px;font-weight:700;cursor:pointer}
 #tcd-chat .msg{margin:8px 0;padding:8px 10px;border-radius:9px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere}
 #tcd-chat .msg.visitor{background:#162232;margin-left:auto}
@@ -232,10 +233,23 @@
     setStatus(message || "We usually reply within a day.");
   }
 
+  // Grow/shrink the panel smoothly when its content changes (welcome -> form), so it expands like a chat app.
+  function animPanel(mutator){
+    var panel = root.querySelector(".panel");
+    if (!panel || !root.classList.contains("open")) { mutator(); return; }
+    var h0 = panel.offsetHeight;
+    panel.style.height = h0 + "px";
+    mutator();
+    panel.style.height = "auto";
+    var h1 = panel.offsetHeight;
+    panel.style.height = h0 + "px";
+    requestAnimationFrame(function(){ panel.style.height = h1 + "px"; setTimeout(function(){ panel.style.height = ""; }, 380); });
+  }
+
   function intro(){
-    var topics = ["I need help / found a bug","Where do I download / update?","License or key problem","Can I try it first?"];
-    body.innerHTML = '<div class="msg admin">Hi there. Welcome to TCD Co-Driver support. What can we help you with today?</div>';
-    composerBox.innerHTML = '<div class="quick">' + topics.map(function(t){ return '<button type="button" data-topic="' + t.replace(/"/g,"&quot;") + '">' + t + '</button>'; }).join("") + '</div>'+
+    var topics = ["I need help / found a bug","Where do I download / update?","License or key problem","Can I try it first?","Something else"];
+    body.innerHTML = '<div class="msg admin">Hi there. Welcome to TCD Co-Driver support.</div><div class="msg admin">What can we help you with today?</div><div class="quick">' + topics.map(function(t){ return '<button type="button" data-topic="' + t.replace(/"/g,"&quot;") + '">' + t + '</button>'; }).join("") + '</div>';
+    composerBox.innerHTML =
       '<form class="intro">'+
       '<div class="frow"><label class="field"><span>Your name</span><input name="name" maxlength="60" required></label>'+
       '<label class="field"><span>Email (optional)</span><input name="email" type="email" maxlength="120"></label></div>'+
@@ -244,12 +258,17 @@
       '<button class="btn" type="submit">Start chat</button></form>'+
       '<a class="discord-join" href="https://discord.gg/8FcgxwJ3dM" target="_blank" rel="noopener">Join our Discord</a>';
     setStatus("");
-    composerBox.querySelectorAll(".quick button").forEach(function(b){
+    var introForm = composerBox.querySelector("form");
+    introForm.style.display = "none";
+    body.querySelectorAll(".quick button").forEach(function(b){
       b.addEventListener("click", function(){
-        var ta = composerBox.querySelector("textarea[name=message]");
-        var t = b.getAttribute("data-topic") || "";
-        ta.value = /\\?$/.test(t) ? t + " " : t + ": ";
-        ta.focus();
+        var t2 = b.getAttribute("data-topic") || "";
+        animPanel(function(){
+          introForm.style.display = "";
+          var ta = composerBox.querySelector("textarea[name=message]");
+          ta.value = /[?]$/ .test(t2) ? t2 + " " : t2 + ": ";
+          ta.focus();
+        });
       });
     });
     composerBox.querySelector("form").addEventListener("submit", function(e){
